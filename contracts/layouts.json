@@ -55,7 +55,7 @@
       },
       "bestFor": ["判断の要約", "原則の宣言"],
       "avoid": ["根拠のない標語"],
-      "example": { "type": "statement", "title": "色だけに意味を預けず、状態は文字でも示す", "body": "FIN・WIP・YET・要確認のラベルを必ず併記し、WIPの実線を稼働済みと読ませない。", "proof": "Aquaの面には濃色文字（Ink）を使い、ピンクは少量のアクセントにとどめる。" }
+      "example": { "type": "statement", "title": "色だけに意味を預けず、状態は文字でも示す", "body": "FIN・WIP・YET・要確認を必ず文字で併記し、WIPの実線を稼働済みと読ませない。", "proof": "Aquaの面には濃色文字（Ink）を使い、ピンクは少量のアクセントにとどめる。" }
     },
     {
       "id": "metrics",
