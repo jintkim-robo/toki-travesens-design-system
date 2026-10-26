@@ -1,0 +1,17 @@
+Copyright (c) 2026 TOKI / Robo Co-op. All rights reserved.
+
+This repository is private and proprietary. No license is granted to copy, modify,
+or redistribute it without written permission.
+
+Brand assets
+------------
+assets/logo/travesens-logo.png is the existing TRAVESENS logo, reused unmodified from
+TOKI_TRAVESENS_Design_System_v0.1.pptx. It remains the property of its rights holder and
+may only be used within the scope the rights holder permits. Do not recolor, crop, or
+redraw it.
+
+Derived work
+------------
+The presentation generator structure is derived from the Robo Presentation OS
+(github.com/jintkim-robo/Robo-Design-System, itself built on
+Robo-Co-op/Robo-Design-System by the Robo Co-op Marketing Team).

@@ -1,0 +1,28 @@
+{
+  "name": "toki-travesens-design-system",
+  "version": "0.2.0",
+  "private": true,
+  "description": "TOKI / TRAVESENS 営業資料・運用図・マニュアル向けデザインシステム。トークン + 編集可能なPPTXジェネレータ。",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "exports": {
+    "./tokens.json": "./dist/tokens.json",
+    "./css": "./dist/css/tokens.css"
+  },
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "build": "npm run tokens",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "contracts": "node scripts/build-agents.mjs",
+    "contracts:check": "node scripts/build-agents.mjs --check",
+    "test": "node --test test/qa.test.mjs test/tokens.test.mjs && npm run build && npm run check:contrast && npm run contracts:check && npm run slides:qa",
+    "slides:qa": "node generator/qa-deck.mjs generator/examples/sales-automation-flow.json",
+    "slides:build:example": "node generator/render-deck.mjs generator/examples/sales-automation-flow.json generator/output/sales-automation-flow.pptx"
+  },
+  "dependencies": {
+    "pptxgenjs": "4.0.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

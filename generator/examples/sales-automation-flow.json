@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "営業自動化フロー",
+    "subtitle": "システムフロー・オペレーションフロー・マニュアルの対応整理（デザインシステムのサンプルデッキ）",
+    "author": "TOKI",
+    "date": "2026-10-08",
+    "stage": "REVIEW",
+    "language": "ja"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "営業自動化フロー",
+      "subtitle": "システムフロー・オペレーションフロー・マニュアルの対応整理"
+    },
+    {
+      "type": "overview",
+      "title": "システム・業務・手順の3資料を、工程IDでつなぐ",
+      "subtitle": "5ページで全体を確認し、画面操作や例外処理は別冊マニュアルへつなぐ",
+      "cards": [
+        {
+          "no": "01",
+          "title": "システムフロー",
+          "lead": "情報源・DB・連携方向を確認する",
+          "points": ["上から下へ流れる縦型表現", "Google Sheets / Notion等を明記", "優先連携と代替運用を分ける"]
+        },
+        {
+          "no": "02",
+          "title": "オペレーションフロー",
+          "lead": "誰が・いつ・何をするかを追う",
+          "points": ["問い合わせと名刺受領を分離", "Tier別対応から利用開始まで接続", "担当・判断・引継ぎを明示"]
+        },
+        {
+          "no": "03",
+          "title": "操作マニュアル",
+          "lead": "工程ごとの具体的な手順を開く",
+          "points": ["工程IDで図と対応", "入力・確認・例外を記載", "未確定事項は「要確認」で残す"]
+        }
+      ],
+      "strip": {
+        "label": "資料構成",
+        "caption": "S-01：縦型システムフロー",
+        "items": [
+          { "id": "OP-00", "text": "問い合わせ → 利用開始" },
+          { "id": "OP-01", "text": "展示会フォロー（初報・2報目）" },
+          { "id": "OP-02〜05", "text": "週次運用ループ" }
+        ]
+      },
+      "note": "修正方針・WIPマニュアル・先行レビューを統合。未確定仕様は「要確認」として明示。"
+    },
+    {
+      "type": "flow",
+      "title": "4つの入口の情報をNotion共通DBへ集約し、置き場をそろえる",
+      "tag": { "id": "S-01", "label": "SYSTEM FLOW" },
+      "grid": { "cols": 7, "rows": 6 },
+      "nodes": [
+        { "id": "scan", "label": "名刺 動画スキャン", "sub": "スマホ / Gemini", "col": 0, "row": 0, "status": "FIN" },
+        { "id": "mailsend", "label": "初報・次報の送信", "sub": "Slack@TOKI Claw → Zoho", "col": 2, "row": 0, "status": "FIN" },
+        { "id": "form", "label": "デモ依頼フォーム", "sub": "LP (Square Space)", "col": 4, "row": 0, "status": "FIN" },
+        { "id": "trv", "label": "TRAVESENS本体", "sub": "TOKIアカウント", "col": 6, "row": 0, "shape": "db" },
+        { "id": "tier", "label": "Tier判定・DB依頼", "sub": "Slack@TOKI Claw", "col": 0, "row": 1, "status": "WIP" },
+        { "id": "demodb", "label": "デモ依頼DB", "sub": "Google Sheets", "col": 4, "row": 1, "shape": "db", "status": "FIN" },
+        { "id": "carddb", "label": "名刺 親DB", "sub": "Google Sheets", "col": 0, "row": 2, "shape": "db", "status": "FIN" },
+        { "id": "mailin", "label": "メール・議事録収集", "sub": "Gmail + Circleback", "col": 2, "row": 2, "status": "YET" },
+        { "id": "tiering", "label": "Tiering", "sub": "GAS", "col": 4, "row": 2, "status": "FIN" },
+        { "id": "upd", "label": "新規・更新データ", "sub": "API / Webhook / Script", "col": 6, "row": 2, "status": "YET" },
+        { "id": "company", "label": "会社DB", "sub": "Notion", "col": 2, "row": 3, "shape": "db", "status": "FIN" },
+        { "id": "people", "label": "人DB", "sub": "Notion", "col": 4, "row": 3, "shape": "db", "status": "FIN" },
+        { "id": "case", "label": "案件 親DB", "sub": "Notion", "col": 3, "row": 4, "shape": "db", "status": "FIN" },
+        { "id": "trvcase", "label": "TRV 案件 子DB", "sub": "Notion", "col": 1, "row": 5, "shape": "db", "status": "WIP" },
+        { "id": "tecase", "label": "TE 案件 子DB", "sub": "Notion", "col": 3, "row": 5, "shape": "db", "status": "YET" },
+        { "id": "govcase", "label": "行政 案件 子DB", "sub": "Notion", "col": 5, "row": 5, "shape": "db", "status": "YET" }
+      ],
+      "edges": [
+        { "from": "scan", "to": "tier" },
+        { "from": "tier", "to": "carddb" },
+        { "from": "mailsend", "to": "mailin", "dashed": true },
+        { "from": "form", "to": "demodb" },
+        { "from": "demodb", "to": "tiering" },
+        { "from": "trv", "to": "upd", "dashed": true },
+        { "from": "carddb", "to": "company", "route": "v-first" },
+        { "from": "mailin", "to": "company" },
+        { "from": "tiering", "to": "people" },
+        { "from": "upd", "to": "people", "route": "v-first", "dashed": true },
+        { "from": "company", "to": "case" },
+        { "from": "people", "to": "case" },
+        { "from": "case", "to": "tecase" },
+        { "from": "case", "to": "trvcase" },
+        { "from": "case", "to": "govcase" }
+      ],
+      "note": "実線＝資料に示された主手順。破線＝計画・補足案・未確定の連携。WIPは稼働検証済みを意味しない。"
+    },
+    {
+      "type": "process",
+      "title": "週次のTravesens取込は、DB更新後の結果確認までで完了とする",
+      "subtitle": "OP-02〜05 週次運用ループ（サンプル）",
+      "steps": [
+        { "id": "01", "title": "週次取得", "owner": "取込担当（要確認）", "body": "Travesensから最新情報をダウンロードする（週1回）。" },
+        { "id": "02", "title": "シート準備", "owner": "取込担当（要確認）", "body": "更新用シートへ情報を反映する。" },
+        { "id": "03", "title": "更新依頼", "owner": "取込担当（要確認）", "body": "Slackでシートを添付し、TOKI Clawに更新を依頼する。" },
+        { "id": "04", "title": "3DB更新", "owner": "TOKI Claw", "body": "会社・人・案件を新規登録または更新する。正式Skill名は要確認。" },
+        { "id": "05", "title": "結果照合", "owner": "結果確認担当（要確認）", "body": "漏れ・重複・関連付けを、元情報と更新結果で確認する。" },
+        { "id": "06", "title": "完了／追加対応", "owner": "結果確認担当（要確認）", "body": "正しければ完了。未反映は整理して追加対応を依頼する。" }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "渡す前に、筋・流れ・根拠・見た目の4点を確認する",
+      "subtitle": "品質ゲート",
+      "columns": ["観点", "確認すること"],
+      "colW": [2.4, 9.93],
+      "rows": [
+        ["STORY", "見出しだけで全体の筋が通る。各ページの主張が図と一致する。"],
+        ["FLOW", "担当・タイミング・分岐・合流・完了条件が追える。システムの矢印と区別できる。"],
+        ["EVIDENCE", "数値・期日・実装状態に根拠がある。資料にない仕様は「要確認」のまま残す。"],
+        ["VISUAL", "文字欠け・重なり・読みづらい改行・矢印の迷子がない。Google Slides変換後も確認する。"]
+      ]
+    },
+    {
+      "type": "statement",
+      "title": "色だけに意味を預けず、状態は文字でも示す",
+      "body": "FIN・WIP・YET・要確認のラベルを必ず併記し、WIPの実線を稼働済みと読ませない。",
+      "proof": "Aquaの面には濃色文字（Ink）を使い、ピンクは少量のアクセントにとどめる。"
+    }
+  ]
+}

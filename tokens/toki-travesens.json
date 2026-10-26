@@ -1,0 +1,65 @@
+{
+  "$meta": {
+    "name": "TOKI / TRAVESENS Design System",
+    "version": "0.2.0",
+    "status": "proposed",
+    "scope": "営業資料・運用図・マニュアル向けの提案システム。公式ブランド規定ではない。",
+    "source": "TOKI_TRAVESENS_Design_System_v0.1.pptx (2026-10-08) / 261008_RL_TOKI_営業自動化フロー_v4.pptx",
+    "inherits": "Robo Presentation OS (jintkim-robo/Robo-Design-System) の構造化ルール"
+  },
+
+  "palette": {
+    "aqua":      { "value": "#5CC7CD", "name": "Aqua",      "origin": "EXPO資料由来", "role": "アクセント。罫線・バー・箇条書きの点。文字色には使わない" },
+    "pink":      { "value": "#EB4579", "name": "Pink",      "origin": "EXPO資料由来", "role": "補助アクセント。少量に限定（ロゴの扇形と同系）" },
+    "ink":       { "value": "#17383C", "name": "Ink",       "origin": "提案", "role": "見出し・本文の主色" },
+    "deep-teal": { "value": "#16767D", "name": "Deep Teal", "origin": "提案", "role": "見出しラベル・リンク・表ヘッダー" },
+    "canvas":    { "value": "#F8FAF9", "name": "Canvas",    "origin": "提案", "role": "背景" },
+    "border":    { "value": "#CCD9DC", "name": "Border",    "origin": "提案", "role": "罫線・区切り" },
+    "muted":     { "value": "#617276", "name": "Muted",     "origin": "デッキ実測", "role": "注記・補足文" },
+    "mist":      { "value": "#EAF6F5", "name": "Mist",      "origin": "デッキ実測", "role": "淡いアクセント面" },
+    "surface":   { "value": "#F0F5F5", "name": "Surface",   "origin": "デッキ実測", "role": "沈んだ面・注記ボックス" },
+    "white":     { "value": "#FFFFFF", "name": "White",     "origin": "提案", "role": "カード面" }
+  },
+
+  "status": {
+    "FIN": { "label": "FIN", "meaning": "稼働・完了済み",   "fill": "#617276", "text": "#FFFFFF" },
+    "WIP": { "label": "WIP", "meaning": "構築・検証中",     "fill": "#F2B544", "text": "#17383C" },
+    "YET": { "label": "YET", "meaning": "未着手・予定",     "fill": "#8CCB6A", "text": "#17383C" },
+    "TBC": { "label": "要確認", "meaning": "仕様・担当・名称が未確定", "fill": "#FFFFFF", "text": "#17383C", "outline": "#16767D" },
+    "$note": "FIN/WIP/YET は参照デッキのバッジ表記から起こした提案値。色だけに意味を依存せず、必ず文字ラベルを併記する。"
+  },
+
+  "theme": {
+    "bg": "{palette.canvas}",
+    "surface": "{palette.white}",
+    "surface-sunken": "{palette.surface}",
+    "text": "{palette.ink}",
+    "text-muted": "{palette.muted}",
+    "text-inverse": "{palette.white}",
+    "border": "{palette.border}",
+    "primary": "{palette.deep-teal}",
+    "accent": "{palette.aqua}",
+    "accent-2": "{palette.pink}"
+  },
+
+  "type": {
+    "family": {
+      "ja": "Noto Sans CJK JP",
+      "ja-pptx": "Noto Sans JP",
+      "fallback": "Yu Gothic, Meiryo, sans-serif"
+    },
+    "scale": {
+      "title":      { "pt": [26, 30], "note": "原則2行以内。結論・判断を短く書く" },
+      "lead":       { "pt": [12, 18], "note": "図の主張を支える情報に絞る" },
+      "flow":       { "pt": [11, 14], "note": "動詞で記載。7列フローは11.2pt" },
+      "annotation": { "pt": [8, 10],  "note": "工程ID・利用ツール・対応マニュアル" },
+      "source":     { "pt": [7, 8],   "note": "出典・欄外。本文を縮小して詰め込まない" }
+    }
+  },
+
+  "grid": {
+    "slide": { "width_in": 13.333, "height_in": 7.5, "ratio": "16:9" },
+    "margin_in": 0.5,
+    "rule": { "thin_pt": 0.75, "accent_pt": 1.5 }
+  }
+}

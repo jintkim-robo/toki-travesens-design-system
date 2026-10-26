@@ -1,0 +1,63 @@
+{
+  "$meta": {
+    "name": "TOKI / TRAVESENS semantic layouts",
+    "version": "0.2.0",
+    "description": "スライドの type ごとの入力契約。generator/lib/qa.mjs と scripts/build-agents.mjs が読む。"
+  },
+  "layouts": [
+    {
+      "id": "cover",
+      "question": "この資料は誰に何を決めてもらうためのものか",
+      "fields": {
+        "title": { "type": "string", "required": true, "maxChars": 40 },
+        "subtitle": { "type": "string", "maxChars": 70 }
+      }
+    },
+    {
+      "id": "overview",
+      "question": "全体はどう分かれ、各部は何を答えるか（2〜4枚のカード＋資料構成の帯）",
+      "fields": {
+        "title": { "type": "string", "required": true, "maxChars": 40 },
+        "subtitle": { "type": "string", "maxChars": 70 },
+        "cards": { "type": "array", "required": true, "minItems": 2, "maxItems": 4 },
+        "strip": { "type": "object" }
+      }
+    },
+    {
+      "id": "statement",
+      "question": "このページで言い切る主張は何か、その根拠は何か",
+      "fields": {
+        "title": { "type": "string", "required": true, "maxChars": 40 },
+        "body": { "type": "string", "required": true, "maxChars": 120 },
+        "proof": { "type": "string", "maxChars": 160 }
+      }
+    },
+    {
+      "id": "process",
+      "question": "何がどの順で進み、どこで完了とするか（最大6工程）",
+      "fields": {
+        "title": { "type": "string", "required": true, "maxChars": 40 },
+        "steps": { "type": "array", "required": true, "minItems": 2, "maxItems": 6 }
+      }
+    },
+    {
+      "id": "table",
+      "question": "同じ軸で並べると何が違うか・誰が何を持つか",
+      "fields": {
+        "title": { "type": "string", "required": true, "maxChars": 40 },
+        "columns": { "type": "array", "required": true, "minItems": 2, "maxItems": 5 },
+        "rows": { "type": "array", "required": true, "minItems": 1, "maxItems": 8 }
+      }
+    },
+    {
+      "id": "flow",
+      "question": "情報・作業はどこからどこへ流れるか（システム図／業務フロー／スイムレーン）",
+      "fields": {
+        "title": { "type": "string", "required": true, "maxChars": 40 },
+        "grid": { "type": "object", "required": true },
+        "nodes": { "type": "array", "required": true, "minItems": 2, "maxItems": 30 },
+        "edges": { "type": "array", "required": true, "minItems": 1, "maxItems": 40 }
+      }
+    }
+  ]
+}
