@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Alert — inline status messaging.
+   Every variant carries an icon slot as well as colour, because colour alone
+   is not an accessible signal (WCAG 1.4.1).
+   ========================================================================== */
+
+.toki-alert {
+  --_fg: var(--toki-color-info-text);
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--toki-space-3);
+
+  padding: var(--toki-space-4) var(--toki-space-5);
+
+  background-color: var(--toki-color-surface-raised);
+  border: var(--toki-border-hairline) solid var(--toki-color-border);
+  border-left: var(--toki-border-heavy) solid var(--_fg);
+  border-radius: var(--toki-radius-md);
+
+  font-size: var(--toki-text-body-sm);
+  color: var(--toki-color-text);
+}
+
+.toki-alert--success { --_fg: var(--toki-color-success-text); }
+.toki-alert--warning { --_fg: var(--toki-color-warning-text); }
+.toki-alert--danger  { --_fg: var(--toki-color-danger-text); }
+.toki-alert--info    { --_fg: var(--toki-color-info-text); }
+
+.toki-alert__icon {
+  flex-shrink: 0;
+  width: 1.25em;
+  height: 1.25em;
+  margin-top: 0.1em;
+  color: var(--_fg);
+}
+
+.toki-alert__content { display: flex; flex-direction: column; gap: var(--toki-space-1); }
+
+.toki-alert__title {
+  font-weight: var(--toki-weight-medium);
+  color: var(--_fg);
+}
+
+.toki-alert__body { color: var(--toki-color-text-muted); }

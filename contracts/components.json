@@ -1,0 +1,23 @@
+{
+  "$meta": {
+    "name": "TOKI / TRAVESENS Presentation Component Contract",
+    "version": "1.0.0",
+    "description": "スライドとWebで共有する部品。部品は意味を補強するためのもので、レイアウト選択の代わりにはならない。"
+  },
+  "rules": [
+    "同じ意味の役割には、デッキ内で同じ部品を使う。",
+    "飾りとして部品を増やさない。少ない語彙を繰り返す。",
+    "ステータスは色と文字の両方で示す。"
+  ],
+  "components": [
+    { "id": "header-identity", "purpose": "ロゴ＋縦罫＋「TOKI / TRAVESENS | 日付 段階 ページ」。", "slide": "frame()", "web": ".toki-logo / .toki-cobrand", "constraints": ["ロゴは改変しない", "見出しより目立たせない"] },
+    { "id": "section-tag", "purpose": "S-01 SYSTEM FLOW のような工程ID＋英字ラベル。", "slide": "slide.tag", "web": ".toki-eyebrow", "constraints": ["IDはマニュアル・フローと一致させる"] },
+    { "id": "numbered-card", "purpose": "01〜04の番号付きカード。左上に Aqua のバー。", "slide": "overview.cards", "web": ".toki-card.toki-card--accented", "constraints": ["2〜4枚", "リードは1行の問い"] },
+    { "id": "status-badge", "purpose": "FIN / WIP / YET / 要確認。", "slide": "flow.nodes[].status", "web": ".toki-badge--fin / --wip / --yet / --tbc", "constraints": ["色だけに頼らない", "WIPを稼働済みと読ませない"] },
+    { "id": "flow-node", "purpose": "処理（四角）・DB（円柱）・文書・条件（ひし形）・開始／完了（丸角）。", "slide": "flow.nodes[].shape", "web": "—", "constraints": ["ラベルは動詞で短く", "システム図と業務フローを混ぜない"] },
+    { "id": "flow-edge", "purpose": "実線＝主手順、破線＝計画・未確定。", "slide": "flow.edges[]", "web": "—", "constraints": ["迷子の矢印を作らない"] },
+    { "id": "lane", "purpose": "スイムレーン。縦＝担当。", "slide": "flow.lanes[]", "web": "—", "constraints": ["未確定の担当は（要確認）と書く"] },
+    { "id": "evidence-strip", "purpose": "資料構成・工程ID・出典を帯で示す。", "slide": "overview.strip / note", "web": ".toki-alert--info", "constraints": ["本文を縮小して詰め込まない"] },
+    { "id": "step", "purpose": "番号付き工程（担当・本文つき）。", "slide": "process.steps", "web": ".toki-steps / .toki-step", "constraints": ["最大6工程。超えたら分割"] }
+  ]
+}

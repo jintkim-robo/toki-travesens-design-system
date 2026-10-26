@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Steps — 操作マニュアル・運用手順の番号付き工程。
+   スライドの process レイアウトと同じ文法（番号＋Aquaの罫＋見出し＋担当＋本文）。
+   工程IDでフロー図と対応させる。未確定の担当は「要確認」と書き、捏造しない。
+   ========================================================================== */
+
+.toki-steps {
+  display: grid;
+  gap: var(--toki-space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  padding: 0;
+  list-style: none;
+}
+
+.toki-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--toki-space-2);
+  padding-top: var(--toki-space-3);
+  border-top: var(--toki-border-thick) solid var(--toki-color-accent-line);
+}
+
+.toki-step:first-child { border-top-color: var(--toki-color-primary); }
+
+.toki-step__id {
+  font-size: var(--toki-text-caption);
+  font-weight: var(--toki-weight-bold);
+  letter-spacing: var(--toki-tracking-wide);
+  color: var(--toki-color-primary-text);
+}
+
+.toki-step__title {
+  font-size: var(--toki-text-subheading);
+  font-weight: var(--toki-weight-bold);
+  line-height: var(--toki-leading-snug);
+}
+
+.toki-step__owner {
+  font-size: var(--toki-text-caption);
+  font-weight: var(--toki-weight-medium);
+  color: var(--toki-color-primary-text);
+}
+
+.toki-step__body {
+  font-size: var(--toki-text-body-sm);
+  color: var(--toki-color-text-muted);
+}
+
+/* 縦並び（マニュアル本文向け）。番号を左の丸に出す。 */
+.toki-steps--vertical {
+  grid-template-columns: 1fr;
+  counter-reset: toki-step;
+}
+
+.toki-steps--vertical .toki-step {
+  position: relative;
+  padding: 0 0 0 var(--toki-space-12);
+  border-top: none;
+  counter-increment: toki-step;
+}
+
+.toki-steps--vertical .toki-step::before {
+  content: counter(toki-step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--toki-space-8);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: var(--toki-text-caption);
+  font-weight: var(--toki-weight-bold);
+  color: var(--toki-color-on-primary);
+  background: var(--toki-color-primary-strong);
+  border-radius: var(--toki-radius-pill);
+}

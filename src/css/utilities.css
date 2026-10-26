@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Utilities — a deliberately small set. If you need a fifth variant of one of
+   these, it probably wants to be a component instead.
+   ========================================================================== */
+
+/* Vertical rhythm. `--gap` overrides the step per instance. */
+.toki-stack { display: flex; flex-direction: column; gap: var(--gap, var(--toki-space-4)); }
+.toki-row   { display: flex; align-items: center; gap: var(--gap, var(--toki-space-4)); flex-wrap: wrap; }
+.toki-row--between { justify-content: space-between; }
+.toki-row--end     { justify-content: flex-end; }
+.toki-row--top     { align-items: flex-start; }
+
+.toki-section { padding-block: var(--toki-space-20); }
+.toki-section--tight { padding-block: var(--toki-space-12); }
+
+/* Text colour roles. */
+.toki-text-muted   { color: var(--toki-color-text-muted); }
+.toki-text-subtle  { color: var(--toki-color-text-subtle); }
+.toki-text-brand   { color: var(--toki-color-primary-text); }
+.toki-text-success { color: var(--toki-color-success-text); }
+.toki-text-warning { color: var(--toki-color-warning-text); }
+.toki-text-danger  { color: var(--toki-color-danger-text); }
+
+/* Surfaces. Setting both colours together keeps contrast guarantees intact —
+   never pair one of these with an unrelated text colour. */
+.toki-surface         { background: var(--toki-color-surface);        color: var(--toki-color-text); }
+.toki-surface-raised  { background: var(--toki-color-surface-raised); color: var(--toki-color-text); }
+.toki-surface-sunken  { background: var(--toki-color-surface-sunken); color: var(--toki-color-text); }
+.toki-surface-inverse { background: var(--toki-color-surface-inverse);color: var(--toki-color-text-inverse); }
+
+/* Deep Teal → Pink のグラデーション。ロゴの扇形の配色に合わせた見出し用。多用しない。 */
+.toki-text-gradient {
+  background: linear-gradient(135deg, var(--toki-color-primary), var(--toki-color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.toki-elevation-0 { box-shadow: var(--toki-elevation-0); }
+.toki-elevation-1 { box-shadow: var(--toki-elevation-1); }
+.toki-elevation-2 { box-shadow: var(--toki-elevation-2); }
+.toki-elevation-3 { box-shadow: var(--toki-elevation-3); }
+.toki-elevation-4 { box-shadow: var(--toki-elevation-4); }
+
+.toki-radius-sm   { border-radius: var(--toki-radius-sm); }
+.toki-radius-md   { border-radius: var(--toki-radius-md); }
+.toki-radius-lg   { border-radius: var(--toki-radius-lg); }
+.toki-radius-xl   { border-radius: var(--toki-radius-xl); }
+.toki-radius-pill { border-radius: var(--toki-radius-pill); }

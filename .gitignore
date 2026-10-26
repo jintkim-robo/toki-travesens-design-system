@@ -3,3 +3,7 @@ dist/
 generator/output/
 *.log
 .DS_Store
+grade/rendered/
+grade/report.html
+grade/report.json
+grade/proposed-baseline.json

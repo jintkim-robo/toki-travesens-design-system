@@ -1,7 +1,11 @@
 import { readJson } from "../../scripts/lib/tokens.mjs";
+import { resolveVariant } from "./theme.mjs";
 
 const LAYOUTS = new Map(readJson("contracts/layouts.json").layouts.map((l) => [l.id, l]));
 const STATUSES = new Set(Object.keys(readJson("tokens/toki-travesens.json").status).filter((k) => !k.startsWith("$")));
+const ARCH = readJson("contracts/archetypes.json");
+const INTENTS = new Map(ARCH.intents.map((i) => [i.id, i]));
+const ARCHETYPES = new Map(ARCH.archetypes.map((a) => [a.id, a]));
 const GENERIC = new Set(["概要", "目次", "背景", "課題", "まとめ", "次のステップ", "overview", "summary", "agenda"]);
 const PLACEHOLDER = /\b(TODO|TBD|LOREM)\b|ここに入力|XXX/i;
 
@@ -53,7 +57,10 @@ function validateFlow(slide, n, errors, warnings) {
     const key = `${node.col},${node.row}`;
     if (occupied.has(key)) warnings.push(`Slide ${n}: node "${node.id}" と "${occupied.get(key)}" が同じセル(${key})にあり重なります。`);
     occupied.set(key, node.id);
-    const lines = estimateLines(node.label, (node.wSpan ?? 0.9) * cellW - 0.1, slide.grid.fontSize ?? 10.5);
+    // ひし形は内接する文字領域が幅の約55%しかない
+    const usable = ((node.wSpan ?? 0.9) * cellW - 0.1) * (node.shape === "diamond" ? 0.55 : 1);
+    const lines = estimateLines(node.label, usable, slide.grid.fontSize ?? 10.5);
+    if (node.shape === "diamond" && lines > 1) warnings.push(`Slide ${n}: 条件ノード "${node.id}" が折り返します。問いを短く（例「正しく反映？」）。`);
     if (lines > 2) warnings.push(`Slide ${n}: node "${node.id}" のラベルが約${lines}行に折り返され、枠からあふれます。動詞で短く（または wSpan を広げる）。`);
   }
   for (const e of slide.edges ?? []) {
@@ -72,6 +79,9 @@ export function validateDeck(deck) {
   if (!Array.isArray(deck.slides) || deck.slides.length === 0) errors.push("slides は1枚以上必要です。");
   if (errors.length) return { errors, warnings };
 
+  const preset = resolveVariant(deck.meta.preset);
+  if (!preset.variant) errors.push(`meta.preset "${deck.meta.preset}" は contracts/variants.json に定義がありません。`);
+
   const titles = new Map();
   deck.slides.forEach((slide, i) => {
     const n = i + 1;
@@ -81,6 +91,16 @@ export function validateDeck(deck) {
       return;
     }
     for (const [field, rule] of Object.entries(contract.fields)) validateField(slide[field], rule, `Slide ${n} ${field}`, errors, warnings);
+
+    if (slide.intent !== undefined && !INTENTS.has(slide.intent)) errors.push(`Slide ${n}: 未定義の intent "${slide.intent}"。`);
+    if (slide.archetype !== undefined) {
+      const a = ARCHETYPES.get(String(slide.archetype).padStart(2, "0"));
+      if (!a) errors.push(`Slide ${n}: 未定義の archetype "${slide.archetype}"。`);
+      else {
+        if (slide.intent !== undefined && slide.intent !== a.intent) errors.push(`Slide ${n}: intent "${slide.intent}" が archetype ${a.id}（${a.intent}）と矛盾しています。`);
+        if (!a.rendererHints.includes(slide.type)) warnings.push(`Slide ${n}: archetype ${a.id}「${a.label}」は通常 ${a.rendererHints.join(" / ")} で描きます（現在 ${slide.type}）。`);
+      }
+    }
 
     const title = String(slide.title ?? "").trim();
     if (titles.has(title)) warnings.push(`Slide ${n}: 見出しが Slide ${titles.get(title)} と重複しています。`);

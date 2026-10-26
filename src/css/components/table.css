@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Table
+   ========================================================================== */
+
+/* Wrap tables in this so wide content scrolls itself instead of the page. */
+.toki-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--toki-border-hairline) solid var(--toki-color-border);
+  border-radius: var(--toki-radius-lg);
+}
+
+.toki-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--toki-text-body-sm);
+  background-color: var(--toki-color-surface-raised);
+}
+
+.toki-table caption {
+  padding: var(--toki-space-4);
+  text-align: left;
+  font-weight: var(--toki-weight-medium);
+  color: var(--toki-color-text-muted);
+}
+
+.toki-table th,
+.toki-table td {
+  padding: var(--toki-space-3) var(--toki-space-4);
+  text-align: left;
+  border-bottom: var(--toki-border-hairline) solid var(--toki-color-border);
+}
+
+.toki-table thead th {
+  position: sticky;
+  top: 0;
+  background-color: var(--toki-color-surface-sunken);
+  font-size: var(--toki-text-caption);
+  font-weight: var(--toki-weight-medium);
+  letter-spacing: var(--toki-tracking-wide);
+  text-transform: uppercase;
+  color: var(--toki-color-text-muted);
+}
+
+.toki-table tbody tr:last-child td { border-bottom: none; }
+
+.toki-table--hover tbody tr {
+  transition: background-color var(--toki-duration-fast) var(--toki-ease-standard);
+}
+
+.toki-table--hover tbody tr:hover { background-color: var(--toki-color-primary-subtle); }
+
+.toki-table--zebra tbody tr:nth-child(even) { background-color: var(--toki-color-surface-sunken); }
+
+/* Numeric columns line up on the decimal. */
+.toki-table [data-numeric] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

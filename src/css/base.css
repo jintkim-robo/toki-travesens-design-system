@@ -1,0 +1,222 @@
+/* ==========================================================================
+   Base — reset, document defaults, typography
+   Everything resolves from tokens. No literal colours or sizes below.
+   ========================================================================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--toki-font-latin);
+  font-size: var(--toki-text-body);
+  font-weight: var(--toki-weight-regular);
+  line-height: var(--toki-leading-normal);
+  color: var(--toki-color-text);
+  background-color: var(--toki-color-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--toki-duration-base) var(--toki-ease-standard),
+              color var(--toki-duration-base) var(--toki-ease-standard);
+}
+
+/* Japanese copy switches face and loosens leading slightly. TOKI資料は日本語が主なので、ページ全体に lang="ja" を付けるのが基本。
+   Do not mix the two faces mid-sentence.
+
+   The looser leading is not decoration: Japanese sets without word spaces and
+   with full-height glyphs, so Latin line-heights read as cramped. The size
+   scale is deliberately shared, so a bilingual page keeps one vertical rhythm.
+
+   `:lang(ja)` needs a real language declaration to fire — `<html lang="ja">`
+   for a Japanese page, or `<p lang="ja">` for a passage inside an English one.
+   Use `.toki-ja` where you cannot set the attribute. */
+:lang(ja),
+.toki-ja {
+  font-family: var(--toki-font-japanese);
+  line-height: var(--toki-leading-ja);
+}
+
+/* Japanese headings sit tighter than body, same as the Latin scale.
+   Both the self and descendant forms are needed: `<h2 lang="ja">` is the
+   element itself, `<div lang="ja"><h2>` is a descendant. A descendant
+   combinator alone silently misses the first, which is the common case. */
+:lang(ja):is(h1, h2, h3, .toki-display),
+:lang(ja) :is(h1, h2, h3, .toki-display),
+.toki-ja:is(h1, h2, h3, .toki-display),
+.toki-ja :is(h1, h2, h3, .toki-display) {
+  line-height: var(--toki-leading-ja-tight);
+}
+
+/* Japanese wraps between characters, so the Latin word-breaking defaults
+   inherited from `body` would produce awkward breaks. */
+:lang(ja):is(p, li, td),
+:lang(ja) :is(p, li, td),
+.toki-ja:is(p, li, td),
+.toki-ja :is(p, li, td) {
+  line-break: strict;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img, svg, video, canvas { display: block; max-width: 100%; }
+svg { height: auto; }
+
+input, button, textarea, select { font: inherit; color: inherit; }
+
+p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
+
+/* --------------------------------------------------------------- headings */
+
+/* The eight named styles of the shared type hierarchy (DS v0.1 の文字階層を画面用に拡張したもの). Each is
+   a complete type style — size, weight and leading together — so callers adopt
+   one rather than reassembling it and drifting. */
+
+.toki-title {
+  font-size: var(--toki-text-title);
+  font-weight: var(--toki-text-title-weight);
+  line-height: var(--toki-leading-tight);
+  letter-spacing: var(--toki-tracking-tighter);
+}
+
+h1, .toki-heading {
+  font-size: var(--toki-text-heading);
+  font-weight: var(--toki-text-heading-weight);
+  line-height: var(--toki-leading-tight);
+  letter-spacing: var(--toki-tracking-tight);
+}
+
+h2, .toki-subtitle {
+  font-size: var(--toki-text-subtitle);
+  font-weight: var(--toki-text-subtitle-weight);
+  line-height: var(--toki-leading-snug);
+  letter-spacing: var(--toki-tracking-tight);
+}
+
+h3, .toki-section-header {
+  font-size: var(--toki-text-section-header);
+  font-weight: var(--toki-text-section-header-weight);
+  line-height: var(--toki-leading-snug);
+}
+
+h4, .toki-subheading {
+  font-size: var(--toki-text-subheading);
+  font-weight: var(--toki-text-subheading-weight);
+  line-height: var(--toki-leading-snug);
+}
+
+.toki-quote {
+  font-size: var(--toki-text-quote);
+  font-weight: var(--toki-text-quote-weight);
+  font-style: italic;
+  line-height: var(--toki-leading-relaxed);
+}
+
+small, .toki-caption {
+  font-size: var(--toki-text-caption);
+  font-weight: var(--toki-text-caption-weight);
+  color: var(--toki-color-text-muted);
+}
+
+.toki-caption--xs { font-size: var(--toki-text-caption-sm); }
+
+/* Kept so existing markup keeps working; they resolve to the styles above. */
+.toki-display { font-size: var(--toki-text-title); font-weight: var(--toki-text-title-weight); line-height: var(--toki-leading-tight); letter-spacing: var(--toki-tracking-tighter); }
+.toki-h1 { font-size: var(--toki-text-heading); font-weight: var(--toki-text-heading-weight); line-height: var(--toki-leading-tight); }
+.toki-h2 { font-size: var(--toki-text-subtitle); font-weight: var(--toki-text-subtitle-weight); line-height: var(--toki-leading-snug); }
+.toki-h3 { font-size: var(--toki-text-section-header); font-weight: var(--toki-text-section-header-weight); line-height: var(--toki-leading-snug); }
+
+.toki-subhead {
+  font-size: var(--toki-text-body-lg);
+  font-weight: var(--toki-weight-medium);
+  color: var(--toki-color-text-muted);
+}
+
+.toki-lead {
+  font-size: var(--toki-text-body-lg);
+  line-height: var(--toki-leading-relaxed);
+  color: var(--toki-color-text-muted);
+}
+
+/* Pull quote. */
+blockquote.toki-blockquote {
+  font-size: var(--toki-text-quote);
+  font-style: italic;
+  line-height: var(--toki-leading-relaxed);
+  padding: var(--toki-space-5) var(--toki-space-6);
+  border-left: var(--toki-border-heavy) solid var(--toki-color-primary);
+  background: var(--toki-color-primary-subtle);
+  border-radius: 0 var(--toki-radius-md) var(--toki-radius-md) 0;
+}
+
+/* Eyebrow / kicker above a heading. */
+.toki-eyebrow {
+  font-size: var(--toki-text-caption);
+  font-weight: var(--toki-weight-medium);
+  letter-spacing: var(--toki-tracking-widest);
+  text-transform: uppercase;
+  color: var(--toki-color-primary-text);
+}
+
+code, kbd, samp, pre { font-family: var(--toki-font-mono); font-size: 0.9em; }
+
+/* ------------------------------------------------------------------ links */
+
+a {
+  color: var(--toki-color-primary-text);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  transition: color var(--toki-duration-fast) var(--toki-ease-standard);
+}
+
+a:hover { color: var(--toki-color-primary-hover); }
+
+/* ------------------------------------------------------------------ focus */
+
+:focus { outline: none; }
+
+:focus-visible {
+  outline: var(--toki-focus-width) solid var(--toki-color-focus);
+  outline-offset: var(--toki-focus-offset);
+  border-radius: var(--toki-radius-sm);
+}
+
+::selection {
+  background: var(--toki-color-primary);
+  color: var(--toki-color-on-primary);
+}
+
+hr {
+  border: none;
+  border-top: var(--toki-border-hairline) solid var(--toki-color-border);
+  margin-block: var(--toki-space-8);
+}
+
+/* --------------------------------------------------------------- layout   */
+
+.toki-container {
+  width: 100%;
+  max-width: var(--toki-container-wide);
+  margin-inline: auto;
+  padding-inline: var(--toki-space-6);
+}
+
+.toki-container--base   { max-width: var(--toki-container-base); }
+.toki-container--narrow { max-width: var(--toki-container-narrow); }
+
+/* Screen-reader-only, but still focusable. */
+.toki-visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,62 +1,186 @@
 {
   "$meta": {
     "name": "TOKI / TRAVESENS semantic layouts",
-    "version": "0.2.0",
-    "description": "スライドの type ごとの入力契約。generator/lib/qa.mjs と scripts/build-agents.mjs が読む。"
+    "version": "1.0.0",
+    "description": "スライドの type ごとの入力契約と見本。generator/lib/qa.mjs・scripts/build-agents.mjs・generator/build-gallery.mjs が読む。example は視覚回帰のギャラリーにも使う。"
   },
   "layouts": [
     {
       "id": "cover",
-      "question": "この資料は誰に何を決めてもらうためのものか",
+      "label": "表紙",
+      "purpose": "資料の主題と、誰に何を決めてもらうかを示す。",
+      "answers": "この資料は何のためのものか",
       "fields": {
         "title": { "type": "string", "required": true, "maxChars": 40 },
         "subtitle": { "type": "string", "maxChars": 70 }
-      }
+      },
+      "bestFor": ["デッキの冒頭", "単独で配る資料"],
+      "avoid": ["根拠の詰め込み"],
+      "example": { "type": "cover", "title": "営業自動化フロー", "subtitle": "システムフロー・オペレーションフロー・マニュアルの対応整理" }
     },
     {
       "id": "overview",
-      "question": "全体はどう分かれ、各部は何を答えるか（2〜4枚のカード＋資料構成の帯）",
+      "label": "概要カード",
+      "purpose": "全体を2〜4に分け、各部が答える問いと資料構成を並べる。",
+      "answers": "全体はどう分かれ、各部は何を答えるか",
       "fields": {
         "title": { "type": "string", "required": true, "maxChars": 40 },
         "subtitle": { "type": "string", "maxChars": 70 },
         "cards": { "type": "array", "required": true, "minItems": 2, "maxItems": 4 },
         "strip": { "type": "object" }
+      },
+      "bestFor": ["資料の地図", "3部構成の導入"],
+      "avoid": ["カードごとに粒度が違う分け方"],
+      "example": {
+        "type": "overview",
+        "title": "システム・業務・手順の3資料を、工程IDでつなぐ",
+        "subtitle": "全体を確認し、画面操作や例外処理は別冊マニュアルへつなぐ",
+        "cards": [
+          { "no": "01", "title": "システムフロー", "lead": "情報源・DB・連携方向を確認する", "points": ["上から下へ流れる縦型表現", "Google Sheets / Notion等を明記"] },
+          { "no": "02", "title": "オペレーションフロー", "lead": "誰が・いつ・何をするかを追う", "points": ["問い合わせと名刺受領を分離", "担当・判断・引継ぎを明示"] },
+          { "no": "03", "title": "操作マニュアル", "lead": "工程ごとの具体的な手順を開く", "points": ["工程IDで図と対応", "未確定事項は「要確認」で残す"] }
+        ],
+        "strip": { "label": "資料構成", "caption": "S-01：縦型システムフロー", "items": [{ "id": "OP-00", "text": "問い合わせ → 利用開始" }, { "id": "OP-01", "text": "展示会フォロー" }, { "id": "OP-02〜05", "text": "週次運用ループ" }] }
       }
     },
     {
       "id": "statement",
-      "question": "このページで言い切る主張は何か、その根拠は何か",
+      "label": "主張と根拠",
+      "purpose": "1つの主張を言い切り、右に根拠を置く。",
+      "answers": "このページで言い切ることは何か",
       "fields": {
         "title": { "type": "string", "required": true, "maxChars": 40 },
         "body": { "type": "string", "required": true, "maxChars": 120 },
         "proof": { "type": "string", "maxChars": 160 }
+      },
+      "bestFor": ["判断の要約", "原則の宣言"],
+      "avoid": ["根拠のない標語"],
+      "example": { "type": "statement", "title": "色だけに意味を預けず、状態は文字でも示す", "body": "FIN・WIP・YET・要確認のラベルを必ず併記し、WIPの実線を稼働済みと読ませない。", "proof": "Aquaの面には濃色文字（Ink）を使い、ピンクは少量のアクセントにとどめる。" }
+    },
+    {
+      "id": "metrics",
+      "label": "指標",
+      "purpose": "2〜4個の数値と、その意味を並べる。",
+      "answers": "量で見ると何が言えるか",
+      "fields": {
+        "title": { "type": "string", "required": true, "maxChars": 40 },
+        "metrics": { "type": "array", "required": true, "minItems": 2, "maxItems": 4 }
+      },
+      "bestFor": ["進捗・件数・期日の要約"],
+      "avoid": ["出典のない数値", "5個以上の数値"],
+      "example": {
+        "type": "metrics",
+        "title": "移行は人マスターが残り、案件DBは規定値の追加で足りる",
+        "metrics": [
+          { "label": "人マスター 移行残", "value": "約4,500件", "note": "company_name_raw → company name（10/20朝時点）" },
+          { "label": "案件DB", "value": "WIP", "note": "キーパーソン → 担当者リレーション移行中" },
+          { "label": "名刺 → 3DB", "value": "テスト中", "note": "スキル作成済み" }
+        ],
+        "source": "営業自動化 進捗共有（2026-10-20）"
+      }
+    },
+    {
+      "id": "comparison",
+      "label": "比較",
+      "purpose": "選択肢や方式を同じ軸で2〜3列に並べる。",
+      "answers": "どちらを選ぶと何が違うか",
+      "fields": {
+        "title": { "type": "string", "required": true, "maxChars": 40 },
+        "columns": { "type": "array", "required": true, "minItems": 2, "maxItems": 3 }
+      },
+      "bestFor": ["方式比較", "現状と案"],
+      "avoid": ["列ごとに違う軸で書くこと"],
+      "example": {
+        "type": "comparison",
+        "title": "システム図と業務フローは、同じ図形でも意味を分ける",
+        "columns": [
+          { "label": "SYSTEM", "title": "システム図", "points": ["要素＝システム・DB・中継データ", "矢印＝情報移動", "手動バッチ・Skill・自動連携を区別"] },
+          { "label": "OPERATION", "title": "業務フロー", "points": ["縦＝担当、横＝時系列", "四角＝処理、ひし形＝条件", "丸角＝開始／完了"] },
+          { "label": "MANUAL", "title": "操作マニュアル", "points": ["工程IDでフローと対応", "実画面・成功条件・例外", "未知の画面は捏造しない"] }
+        ]
       }
     },
     {
       "id": "process",
-      "question": "何がどの順で進み、どこで完了とするか（最大6工程）",
+      "label": "工程",
+      "purpose": "最大6工程を順に並べ、担当と完了条件を示す。",
+      "answers": "何がどの順で進み、どこで完了か",
       "fields": {
         "title": { "type": "string", "required": true, "maxChars": 40 },
         "steps": { "type": "array", "required": true, "minItems": 2, "maxItems": 6 }
+      },
+      "bestFor": ["運用ループ", "導入ステップ"],
+      "avoid": ["分岐の多い手順（flow を使う）"],
+      "example": {
+        "type": "process",
+        "title": "週次のTravesens取込は、DB更新後の結果確認までで完了とする",
+        "steps": [
+          { "id": "01", "title": "週次取得", "owner": "取込担当（要確認）", "body": "Travesensから最新情報をダウンロードする。" },
+          { "id": "02", "title": "更新依頼", "owner": "取込担当（要確認）", "body": "Slackでシートを添付し、TOKI Clawに依頼する。" },
+          { "id": "03", "title": "3DB更新", "owner": "TOKI Claw", "body": "会社・人・案件を登録または更新する。" },
+          { "id": "04", "title": "結果照合", "owner": "結果確認担当（要確認）", "body": "漏れ・重複・関連付けを確認する。" }
+        ]
       }
     },
     {
       "id": "table",
-      "question": "同じ軸で並べると何が違うか・誰が何を持つか",
+      "label": "表",
+      "purpose": "同じ軸で並べた情報、担当と状況の一覧。",
+      "answers": "誰が何を持ち、どこまで進んでいるか",
       "fields": {
         "title": { "type": "string", "required": true, "maxChars": 40 },
         "columns": { "type": "array", "required": true, "minItems": 2, "maxItems": 5 },
         "rows": { "type": "array", "required": true, "minItems": 1, "maxItems": 8 }
+      },
+      "bestFor": ["進捗共有", "品質ゲート", "担当表"],
+      "avoid": ["9行以上（分割する）"],
+      "example": {
+        "type": "table",
+        "title": "渡す前に、筋・流れ・根拠・見た目の4点を確認する",
+        "columns": ["観点", "確認すること"],
+        "colW": [2.4, 9.93],
+        "rows": [
+          ["STORY", "見出しだけで全体の筋が通る。各ページの主張が図と一致する。"],
+          ["FLOW", "担当・タイミング・分岐・合流・完了条件が追える。"],
+          ["EVIDENCE", "数値・期日・実装状態に根拠がある。資料にない仕様は「要確認」。"],
+          ["VISUAL", "文字欠け・重なり・矢印の迷子がない。Google Slides変換後も確認する。"]
+        ]
       }
     },
     {
       "id": "flow",
-      "question": "情報・作業はどこからどこへ流れるか（システム図／業務フロー／スイムレーン）",
+      "label": "フロー",
+      "purpose": "システム図・業務フロー・スイムレーン。ノード・矢印・ステータスで流れを示す。",
+      "answers": "情報・作業はどこからどこへ流れるか",
       "fields": {
         "title": { "type": "string", "required": true, "maxChars": 40 },
         "grid": { "type": "object", "required": true },
         "nodes": { "type": "array", "required": true, "minItems": 2, "maxItems": 30 },
         "edges": { "type": "array", "required": true, "minItems": 1, "maxItems": 40 }
+      },
+      "bestFor": ["システム構成", "担当別の業務フロー"],
+      "avoid": ["システム図と業務フローの混在", "25ノード以上（分割する）"],
+      "example": {
+        "type": "flow",
+        "title": "週次取込は、担当の依頼からTOKI Clawの3DB更新までをつなぐ",
+        "tag": { "id": "OP-02", "label": "OPERATION FLOW" },
+        "grid": { "cols": 6, "rows": 3 },
+        "lanes": [{ "label": "取込担当\n（要確認）", "row": 0 }, { "label": "TOKI Claw", "row": 1 }, { "label": "結果確認担当\n（要確認）", "row": 2 }],
+        "nodes": [
+          { "id": "start", "label": "週次取込を開始", "shape": "round", "col": 0, "row": 0 },
+          { "id": "dl", "label": "最新情報を取得", "sub": "Travesens", "col": 1, "row": 0, "status": "FIN" },
+          { "id": "req", "label": "更新を依頼", "sub": "Slack@TOKI Claw", "col": 2, "row": 0, "status": "WIP" },
+          { "id": "upd", "label": "3DBを更新", "sub": "Skill名は要確認", "col": 3, "row": 1, "status": "TBC" },
+          { "id": "check", "label": "正しく反映？", "shape": "diamond", "col": 4, "row": 2, "wSpan": 1 },
+          { "id": "done", "label": "完了", "shape": "round", "col": 5, "row": 2 }
+        ],
+        "edges": [
+          { "from": "start", "to": "dl" },
+          { "from": "dl", "to": "req" },
+          { "from": "req", "to": "upd" },
+          { "from": "upd", "to": "check" },
+          { "from": "check", "to": "done", "label": "はい" }
+        ]
       }
     }
   ]

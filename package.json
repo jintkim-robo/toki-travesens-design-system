@@ -1,28 +1,51 @@
 {
   "name": "toki-travesens-design-system",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "TOKI / TRAVESENS 営業資料・運用図・マニュアル向けデザインシステム。トークン + 編集可能なPPTXジェネレータ。",
+  "description": "TOKI / TRAVESENS デザインシステム。トークン・Web用CSSコンポーネント・ドキュメントサイト・編集可能なPPTXジェネレータ・ストーリー契約。",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "exports": {
+    ".": "./dist/tokens.js",
     "./tokens.json": "./dist/tokens.json",
-    "./css": "./dist/css/tokens.css"
+    "./css": "./dist/css/toki-travesens.css",
+    "./css/tokens": "./dist/css/tokens.css",
+    "./css/fonts": "./dist/css/fonts.css",
+    "./assets/*": "./assets/*"
   },
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
-    "build": "npm run tokens",
+    "bundle": "node scripts/bundle-css.mjs",
+    "build": "npm run tokens && npm run bundle",
+    "check:css": "node scripts/check-css-vars.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "contracts": "node scripts/build-agents.mjs",
     "contracts:check": "node scripts/build-agents.mjs --check",
-    "test": "node --test test/qa.test.mjs test/tokens.test.mjs && npm run build && npm run check:contrast && npm run contracts:check && npm run slides:qa",
+    "test": "node --test test/qa.test.mjs test/tokens.test.mjs test/contracts.test.mjs && npm run build && npm run check:css && npm run check:contrast && npm run contracts:check && npm run slides:qa",
+    "docs": "npm run build && node scripts/build-docs.mjs",
+    "start": "npm run docs && node scripts/serve.mjs",
     "slides:qa": "node generator/qa-deck.mjs generator/examples/sales-automation-flow.json",
-    "slides:build:example": "node generator/render-deck.mjs generator/examples/sales-automation-flow.json generator/output/sales-automation-flow.pptx"
+    "slides:build:example": "node generator/render-deck.mjs generator/examples/sales-automation-flow.json generator/output/sales-automation-flow.pptx",
+    "slides:gallery": "node generator/build-gallery.mjs",
+    "slides:visual": "bash grade/render-gallery.sh"
   },
   "dependencies": {
     "pptxgenjs": "4.0.1"
   },
   "engines": {
     "node": ">=18"
-  }
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "assets",
+    "tokens",
+    "src",
+    "taste",
+    "generator",
+    "contracts",
+    "AGENTS.md"
+  ]
 }

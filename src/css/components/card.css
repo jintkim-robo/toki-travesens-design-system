@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Card
+   ========================================================================== */
+
+.toki-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--toki-space-3);
+
+  padding: var(--toki-space-6);
+
+  background-color: var(--toki-color-surface-raised);
+  border: var(--toki-border-hairline) solid var(--toki-color-border);
+  border-radius: var(--toki-radius-lg);
+  box-shadow: var(--toki-elevation-1);
+
+  transition: box-shadow  var(--toki-duration-base) var(--toki-ease-standard),
+              transform   var(--toki-duration-base) var(--toki-ease-standard),
+              border-color var(--toki-duration-base) var(--toki-ease-standard);
+}
+
+/* Only for cards that are genuinely a single link or button target. */
+.toki-card--interactive { cursor: pointer; }
+
+.toki-card--interactive:hover,
+.toki-card--interactive:focus-within {
+  transform: translateY(-2px);
+  box-shadow: var(--toki-elevation-3);
+  border-color: var(--toki-color-primary);
+}
+
+.toki-card--flat { box-shadow: none; }
+
+.toki-card--sunken {
+  background-color: var(--toki-color-surface-sunken);
+  box-shadow: none;
+}
+
+.toki-card--inverse {
+  background-color: var(--toki-color-surface-inverse);
+  color: var(--toki-color-text-inverse);
+  border-color: transparent;
+}
+
+/* 上辺にアクセント罫を引くカード。スライドのカード（左上の Aqua バー）に対応。 */
+.toki-card--accented {
+  border-top: var(--toki-border-heavy) solid var(--toki-color-primary);
+}
+
+.toki-card__title {
+  font-size: var(--toki-text-h3);
+  font-weight: var(--toki-weight-medium);
+  line-height: var(--toki-leading-snug);
+}
+
+.toki-card__body {
+  color: var(--toki-color-text-muted);
+  font-size: var(--toki-text-body-sm);
+}
+
+.toki-card__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--toki-space-3);
+  margin-top: auto;
+  padding-top: var(--toki-space-4);
+  border-top: var(--toki-border-hairline) solid var(--toki-color-border);
+}
+
+/* --------------------------------------------------------------- grid ---- */
+
+.toki-card-grid {
+  display: grid;
+  gap: var(--toki-space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}

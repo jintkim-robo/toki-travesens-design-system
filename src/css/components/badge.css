@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Badge — pill label. FIN / WIP / YET / 要確認 のステータス表示にも使う。
+   Text uses the `-text` token siblings so it stays legible on the tint.
+   ========================================================================== */
+
+.toki-badge {
+  --_bg: var(--toki-color-primary-subtle);
+  --_fg: var(--toki-color-primary-text);
+  --_border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--toki-space-2);
+
+  padding: var(--toki-space-2) var(--toki-space-4);
+
+  font-size: var(--toki-text-caption);
+  font-weight: var(--toki-weight-medium);
+  line-height: 1.2;
+  letter-spacing: var(--toki-tracking-wide);
+
+  color: var(--_fg);
+  background-color: var(--_bg);
+  border: var(--toki-border-hairline) solid var(--_border);
+  border-radius: var(--toki-radius-pill);
+}
+
+/* The uppercase eyebrow treatment from the existing site. */
+.toki-badge--eyebrow {
+  text-transform: uppercase;
+  letter-spacing: var(--toki-tracking-widest);
+  border-color: var(--toki-color-primary-subtle);
+}
+
+.toki-badge--accent  { --_bg: var(--toki-color-accent-subtle);  --_fg: var(--toki-color-accent-text); }
+.toki-badge--success { --_bg: var(--toki-color-primary-subtle); --_fg: var(--toki-color-success-text); }
+.toki-badge--warning { --_bg: var(--toki-color-primary-subtle); --_fg: var(--toki-color-warning-text); }
+.toki-badge--danger  { --_bg: var(--toki-color-primary-subtle); --_fg: var(--toki-color-danger-text); }
+.toki-badge--info    { --_bg: var(--toki-color-primary-subtle); --_fg: var(--toki-color-info-text); }
+
+/* Solid treatment, for when the badge is the loudest thing on the row. */
+.toki-badge--solid {
+  --_bg: var(--toki-color-primary-strong);
+  --_fg: var(--toki-color-on-primary);
+}
+
+.toki-badge--outline {
+  --_bg: transparent;
+  --_border: var(--toki-color-border-strong);
+  --_fg: var(--toki-color-text-muted);
+}
+
+/* Status — FIN / WIP / YET / 要確認。スライドのステータスバッジと同じ語彙・同じ色。
+   色だけに意味を預けないため、必ずラベル文字を入れる。 */
+.toki-badge--fin { --_bg: var(--toki-status-fin-fill); --_fg: var(--toki-status-fin-text); }
+.toki-badge--wip { --_bg: var(--toki-status-wip-fill); --_fg: var(--toki-status-wip-text); }
+.toki-badge--yet { --_bg: var(--toki-status-yet-fill); --_fg: var(--toki-status-yet-text); }
+.toki-badge--tbc {
+  --_bg: var(--toki-color-surface-raised);
+  --_fg: var(--toki-color-text);
+  --_border: var(--toki-color-primary);
+  border-style: dashed;
+}
+
+/* A small coloured dot, for status rows. Pair with text — never rely on
+   colour alone to carry meaning (WCAG 1.4.1). */
+.toki-badge__dot {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: var(--toki-radius-pill);
+  background: currentColor;
+  flex-shrink: 0;
+}

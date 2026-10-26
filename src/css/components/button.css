@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Button
+   Fills use --toki-color-primary-strong. Light は Deep Teal（白文字 5.35:1）、
+   Dark は Aqua（濃色文字）。Aqua の上に白文字は載せない（2.0:1）。
+   ========================================================================== */
+
+.toki-btn {
+  --_bg: transparent;
+  --_fg: var(--toki-color-text);
+  --_border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--toki-space-2);
+
+  padding: var(--toki-space-3) var(--toki-space-6);
+  min-height: 44px;            /* WCAG 2.5.5 target size */
+
+  font-size: var(--toki-text-body-sm);
+  font-weight: var(--toki-weight-medium);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+
+  color: var(--_fg);
+  background-color: var(--_bg);
+  border: var(--toki-border-hairline) solid var(--_border);
+  border-radius: var(--toki-radius-pill);
+
+  cursor: pointer;
+  transition: background-color var(--toki-duration-fast) var(--toki-ease-standard),
+              border-color     var(--toki-duration-fast) var(--toki-ease-standard),
+              color            var(--toki-duration-fast) var(--toki-ease-standard),
+              transform        var(--toki-duration-fast) var(--toki-ease-standard),
+              box-shadow       var(--toki-duration-base) var(--toki-ease-standard);
+}
+
+.toki-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.toki-btn:active:not(:disabled) { transform: translateY(0); }
+
+.toki-btn:disabled,
+.toki-btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- variants */
+
+.toki-btn--primary {
+  --_bg: var(--toki-color-primary-strong);
+  --_fg: var(--toki-color-on-primary);
+  --_border: var(--toki-color-primary-strong);
+  box-shadow: var(--toki-elevation-1);
+}
+
+.toki-btn--primary:hover:not(:disabled) {
+  --_bg: var(--toki-color-primary-hover);
+  --_border: var(--toki-color-primary-hover);
+  box-shadow: var(--toki-elevation-3);
+}
+
+.toki-btn--primary:active:not(:disabled) {
+  --_bg: var(--toki-color-primary-active);
+  --_border: var(--toki-color-primary-active);
+}
+
+.toki-btn--secondary {
+  --_fg: var(--toki-color-text);
+  --_border: var(--toki-color-border-strong);
+}
+
+.toki-btn--secondary:hover:not(:disabled) {
+  --_bg: var(--toki-color-primary-subtle);
+  --_border: var(--toki-color-primary);
+  --_fg: var(--toki-color-primary-text);
+}
+
+.toki-btn--ghost {
+  --_fg: var(--toki-color-primary-text);
+  padding-inline: var(--toki-space-4);
+}
+
+.toki-btn--ghost:hover:not(:disabled) { --_bg: var(--toki-color-primary-subtle); }
+
+.toki-btn--danger {
+  --_bg: var(--toki-color-danger-text);
+  --_fg: var(--toki-color-surface-raised);
+  --_border: var(--toki-color-danger-text);
+}
+
+.toki-btn--danger:hover:not(:disabled) { filter: brightness(0.92); }
+
+/* ------------------------------------------------------------------ sizes */
+
+.toki-btn--sm {
+  min-height: 36px;
+  padding: var(--toki-space-2) var(--toki-space-4);
+  font-size: var(--toki-text-caption);
+}
+
+.toki-btn--lg {
+  min-height: 52px;
+  padding: var(--toki-space-4) var(--toki-space-8);
+  font-size: var(--toki-text-body);
+}
+
+.toki-btn--block { width: 100%; }
+
+/* Icon-only buttons still need an accessible name — use aria-label. */
+.toki-btn--icon {
+  padding: 0;
+  width: 44px;
+  aspect-ratio: 1;
+}
+
+.toki-btn--icon.toki-btn--sm { width: 36px; }
+
+.toki-btn__icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+}

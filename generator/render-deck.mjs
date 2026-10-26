@@ -21,7 +21,7 @@ if (qa.errors.length) process.exit(1);
 
 fs.mkdirSync(path.dirname(output), { recursive: true });
 
-const theme = loadTheme();
+const theme = loadTheme(deck.meta);
 const pptx = new PptxGenJS();
 pptx.layout = "LAYOUT_WIDE"; // 13.333 x 7.5 in (16:9)
 pptx.author = deck.meta.author || "TOKI";

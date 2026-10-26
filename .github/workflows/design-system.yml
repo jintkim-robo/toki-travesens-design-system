@@ -1,0 +1,53 @@
+name: Design System CI
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+  pull_request:
+
+jobs:
+  design-system:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install Node dependencies
+        run: npm ci
+      - name: Install render dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-impress poppler-utils imagemagick fonts-noto-cjk fonts-noto-core
+      - name: Unit tests, tokens, CSS, contrast, contracts, deck QA
+        run: npm test
+      - name: Build docs site
+        run: npm run docs
+      - name: Build example PPTX
+        run: npm run slides:build:example
+      - name: Render and grade all layout × variant combinations
+        run: npm run slides:visual
+      - name: Verify generated OOXML packages
+        run: |
+          unzip -tq generator/output/sales-automation-flow.pptx
+          for f in generator/output/gallery/*.pptx; do unzip -tq "$f"; done
+      - name: Print proposed baseline
+        if: always()
+        run: |
+          if [ -f grade/proposed-baseline.json ]; then
+            echo "--- PROPOSED_BASELINE_START ---"
+            cat grade/proposed-baseline.json
+            echo "--- PROPOSED_BASELINE_END ---"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: toki-travesens-design-system
+          path: |
+            dist/
+            grade/report.html
+            grade/report.json
+            grade/proposed-baseline.json
+            grade/rendered/

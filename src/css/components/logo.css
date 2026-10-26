@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Logo
+   TRAVESENS ロゴ（assets/logo/travesens-logo.png）の余白と最小サイズ。
+   公式の運用規定は未入手のため、以下は提案値（要確認）。ロゴは改変・再配色しない。
+
+   CLEAR SPACE — 0.5X on all four sides, where X is the height of the mark.
+   Expressed against the logo's own size rather than a pixel value, so it
+   scales correctly at every size.
+
+   MINIMUM SIZE — 90px wide on screen, 25mm wide in print. Note this is a
+   WIDTH rule on the full horizontal lockup, not a height rule on the mark.
+   Below it the concentric line work fills in and the logo reads as a blob
+   ("DO NOT use low resolution versions of the logo").
+   ========================================================================== */
+
+.toki-logo {
+  --_size: 48px;
+  --_clear: calc(var(--_size) * 0.5);
+
+  display: inline-flex;
+  align-items: center;
+  padding: var(--_clear);
+  color: var(--toki-color-text);   /* drives the -current.svg variants */
+}
+
+.toki-logo > svg,
+.toki-logo > img {
+  height: var(--_size);
+  width: auto;
+  display: block;
+}
+
+/* Sizes are the mark's height. For the horizontal lockup the binding
+   constraint is width — see .toki-logo--horizontal below. */
+.toki-logo--xs { --_size: 24px; }
+.toki-logo--sm { --_size: 32px; }
+.toki-logo--md { --_size: 48px; }
+.toki-logo--lg { --_size: 72px; }
+.toki-logo--xl { --_size: 120px; }
+
+/* TRAVESENS の横組みは約 4.3:1。扇形のストライプが潰れない幅として
+   120px を下限にする（提案値）。 */
+.toki-logo--horizontal > svg,
+.toki-logo--horizontal > img {
+  height: calc(var(--_size) * 0.75);
+  min-width: 120px;
+}
+
+/* Print carries its own floor: 25mm wide. */
+@media print {
+  .toki-logo--horizontal > svg,
+  .toki-logo--horizontal > img { min-width: 25mm; }
+}
+
+/* currentColor で塗る SVG 版のための指定。現行の PNG 版には効かない。 */
+.toki-logo--brand   { color: var(--toki-color-primary); }
+.toki-logo--inverse { color: var(--toki-color-text-inverse); }
+.toki-logo--mono    { color: currentColor; }
+
+/* 白プレート版。写真やダーク面の上に置くとき、ロゴの黒文字を読めるようにする。
+   The literal white here is deliberate and must NOT be tokenised: the plate
+   stays white in dark mode because the artwork printed on it is dark. */
+.toki-logo--plated {
+  background: #FFFFFF;
+  border-radius: var(--toki-radius-md);
+}
+
+/* 併記（TOKI × TRAVESENS など）。片方が大きくならないよう、区切り線と同じ視覚的な重さで並べる。 */
+.toki-cobrand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--toki-space-6);
+}
+
+.toki-cobrand::after { content: none; }
+
+.toki-cobrand__divider {
+  width: var(--toki-border-hairline);
+  align-self: stretch;
+  min-height: 2.5em;
+  background: var(--toki-color-border-strong);
+  flex-shrink: 0;
+}

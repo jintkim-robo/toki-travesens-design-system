@@ -1,0 +1,77 @@
+{
+  "$meta": {
+    "name": "TOKI / TRAVESENS — core tokens",
+    "description": "色以外の土台（書体・サイズ・余白・角丸・動き・影）。Robo-Design-System の core を、日本語主体・角形の処理箱という TRAVESENS の文法に合わせて調整したもの。",
+    "unit": "px unless stated"
+  },
+
+  "font": {
+    "family": {
+      "latin":    { "value": "'Noto Sans', 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', sans-serif", "comment": "欧文も Noto 系でそろえ、和欧混植の字面差を抑える" },
+      "japanese": { "value": "'Noto Sans JP', 'Noto Sans CJK JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif", "comment": "DS v0.1: 日本語は Noto Sans 系" },
+      "mono":     { "value": "'Noto Sans Mono', ui-monospace, 'Cascadia Code', monospace" }
+    },
+    "weight": {
+      "light":   { "value": 300 },
+      "regular": { "value": 400 },
+      "medium":  { "value": 500 },
+      "bold":    { "value": 700 }
+    },
+    "size": {
+      "title":          { "value": 56, "weight": "bold",    "role": "表紙・ヒーロー" },
+      "heading":        { "value": 38, "weight": "bold",    "role": "ページ見出し（スライド見出し 26–30pt に相当）" },
+      "subtitle":       { "value": 24, "weight": "regular", "role": "見出し下のリード" },
+      "section-header": { "value": 20, "weight": "bold",    "role": "節見出し" },
+      "subheading":     { "value": 16, "weight": "bold",    "role": "段落前の小見出し" },
+      "body":           { "value": 16, "weight": "regular", "role": "本文（スライド説明 12–18pt に相当）" },
+      "quote":          { "value": 20, "weight": "regular", "role": "引用" },
+      "caption":        { "value": 12, "weight": "regular", "role": "工程・ツール補記（8–10pt に相当）" },
+      "body-lg":        { "value": 18, "weight": "regular", "role": "リード段落" },
+      "body-sm":        { "value": 14, "weight": "regular", "role": "表・密なUI" },
+      "caption-sm":     { "value": 11, "weight": "regular", "role": "出典・欄外（最小。多用しない）" }
+    },
+    "sizeAlias": { "display": "title", "h1": "heading", "h2": "subtitle", "h3": "section-header", "h4": "subheading" },
+    "lineHeight": {
+      "tight":    { "value": 1.2 },
+      "snug":     { "value": 1.35 },
+      "normal":   { "value": 1.6 },
+      "relaxed":  { "value": 1.75 },
+      "ja":       { "value": 1.8 },
+      "ja-tight": { "value": 1.4 }
+    },
+    "letterSpacing": {
+      "tighter": { "value": "-0.01em" },
+      "tight":   { "value": "0em" },
+      "normal":  { "value": "0em" },
+      "wide":    { "value": "0.04em" },
+      "widest":  { "value": "0.14em", "role": "SYSTEM FLOW などの英字ラベル" }
+    }
+  },
+
+  "space": { "0": 0, "1": 4, "2": 8, "3": 12, "4": 16, "5": 20, "6": 24, "8": 32, "10": 40, "12": 48, "16": 64, "20": 80, "24": 96, "32": 128 },
+
+  "radius": {
+    "$comment": "DS v0.1「角形の処理箱」。面の角丸は小さく保ち、pill はバッジとボタンだけに使う。",
+    "none": 0, "sm": 2, "md": 4, "lg": 6, "xl": 8, "pill": 999
+  },
+
+  "border": { "hairline": 1, "thick": 2, "heavy": 4 },
+
+  "motion": {
+    "duration": { "instant": "0ms", "fast": "120ms", "base": "240ms", "slow": "400ms" },
+    "easing": { "standard": "cubic-bezier(0.16, 1, 0.3, 1)", "accelerate": "cubic-bezier(0.4, 0, 1, 1)", "decelerate": "cubic-bezier(0, 0, 0.2, 1)", "linear": "linear" }
+  },
+
+  "elevation": {
+    "$comment": "影は控えめに。資料の文法は「細い罫線」なので、面の区別は罫線を優先する。",
+    "0": "none",
+    "1": "0 1px 2px rgba(var(--toki-shadow-rgb) / 0.06)",
+    "2": "0 2px 6px rgba(var(--toki-shadow-rgb) / 0.08)",
+    "3": "0 8px 24px rgba(var(--toki-shadow-rgb) / 0.10)",
+    "4": "0 16px 40px rgba(var(--toki-shadow-rgb) / 0.14)"
+  },
+
+  "focus": { "width": "2px", "offset": "2px" },
+  "breakpoint": { "sm": 480, "md": 768, "lg": 1024, "xl": 1280 },
+  "container": { "narrow": 720, "base": 1024, "wide": 1280 }
+}

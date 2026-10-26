@@ -1,0 +1,17 @@
+/* ==========================================================================
+   Typefaces — 任意。メインのバンドルには含めない。
+   ==========================================================================
+
+   toki-travesens.css は使う書体を宣言するだけで、読み込みはしない。
+   読み込み方はホスティングの判断なので、次のどれかを選ぶ。
+
+   1. メインのスタイルシートより前にこのファイルを読み込む:
+        <link rel="stylesheet" href="dist/css/fonts.css">
+        <link rel="stylesheet" href="dist/css/toki-travesens.css">
+   2. 自前でホストする（本番推奨）。Noto Sans JP は数MBあるので必ずサブセット化する。
+   3. 何も読み込まない。トークンのフォールバック（Hiragino / Yu Gothic / Meiryo）で表示される。
+
+   Licences: Noto Sans / Noto Sans JP / Noto Sans Mono は SIL OFL 1.1（Google LLC）。
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+Mono:wght@400;500&display=swap');

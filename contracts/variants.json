@@ -1,0 +1,38 @@
+{
+  "$meta": {
+    "name": "TOKI / TRAVESENS Presentation Variant Contract",
+    "version": "1.0.0",
+    "description": "同じトークンの上で、用途に合わせて密度と表情を変える3つのモード。色そのものは tokens/toki-travesens.json が正。",
+    "default": "travesens-core",
+    "aliases": { "core": "travesens-core", "ops": "travesens-ops", "manual": "travesens-ops", "expo": "travesens-expo" }
+  },
+  "variants": [
+    {
+      "id": "travesens-core",
+      "label": "TRAVESENS / Core",
+      "mode": "core",
+      "scheme": "light",
+      "fit": "営業資料・提案・社内共有。参照デッキ（営業自動化フロー v4）と同じ標準形。",
+      "visual": { "bg": "{palette.canvas}", "surface": "{palette.white}", "rule": "{palette.aqua}", "footerAccent": "{palette.aqua}" },
+      "composition": { "titleScale": 1, "header": "full", "density": "balanced", "flowFontSize": 10.5, "coverAccent": "aqua" }
+    },
+    {
+      "id": "travesens-ops",
+      "label": "TRAVESENS / Ops",
+      "mode": "dense",
+      "scheme": "light",
+      "fit": "運用図・業務フロー・操作マニュアル。図の面積を優先し、ヘッダーを詰める。",
+      "visual": { "bg": "{palette.white}", "surface": "{palette.white}", "rule": "{palette.border}", "footerAccent": "{palette.deep-teal}" },
+      "composition": { "titleScale": 0.86, "header": "compact", "density": "dense", "flowFontSize": 10, "coverAccent": "teal" }
+    },
+    {
+      "id": "travesens-expo",
+      "label": "TRAVESENS / Expo",
+      "mode": "expressive",
+      "scheme": "light",
+      "fit": "展示会・イベント・対外紹介。ロゴの扇形の配色（Aqua × Pink）を表紙と区切りにだけ使う。",
+      "visual": { "bg": "{palette.white}", "surface": "{palette.canvas}", "rule": "{palette.aqua}", "footerAccent": "{palette.pink}" },
+      "composition": { "titleScale": 1.08, "header": "full", "density": "airy", "flowFontSize": 11, "coverAccent": "fan" }
+    }
+  ]
+}

@@ -10,44 +10,46 @@ function text(slide, theme, value, opts) {
   slide.addText(value, { fontFace: theme.font, margin: 0, color: theme.t.text, ...opts });
 }
 
-function titleSize(title) {
+function titleSize(title, scale = 1) {
   const n = str(title).length;
-  return n <= 28 ? 28 : n <= 36 ? 24 : 22;
+  return Math.round((n <= 28 ? 28 : n <= 36 ? 24 : 22) * Math.min(scale, n <= 28 ? 1.08 : 1));
 }
 
 // 共通フレーム（ロゴ・見出し・罫線・フッター）。コンテンツ開始Yを返す。
 function frame({ pptx, slide, spec, index, theme, meta }) {
   slide.background = { color: theme.t.bg };
-  const logoH = 0.44;
+  const compact = theme.v.header === "compact";
+  const dy = compact ? -0.12 : 0; // ops variant はヘッダーを詰めて図の面積を確保する
+  const logoH = compact ? 0.34 : 0.44;
   const logoW = logoH * theme.logoRatio;
   slide.addImage({ path: theme.logo, x: M, y: 0.3, w: logoW, h: logoH, altText: "TRAVESENS" });
   slide.addShape(pptx.ShapeType.line, { x: M + logoW + 0.22, y: 0.32, w: 0, h: 0.4, line: { color: theme.t.border, width: 0.75 } });
   const page = String(index + 1).padStart(2, "0");
   text(slide, theme, `TOKI / TRAVESENS  |  ${meta.date ?? ""} ${meta.stage ?? ""} ${page}`.replace(/\s+/g, " ").trim(), {
-    x: M + logoW + 0.4, y: 0.38, w: 7, h: 0.26, fontSize: 9, color: theme.t["text-muted"]
+    x: M + logoW + 0.4, y: compact ? 0.34 : 0.38, w: 7, h: 0.26, fontSize: 9, color: theme.t["text-muted"]
   });
 
   text(slide, theme, str(spec.title), {
-    x: M, y: 0.92, w: CW, h: 0.8, fontSize: titleSize(spec.title), bold: true, valign: "middle", fit: "shrink"
+    x: M, y: 0.92 + dy, w: CW, h: 0.8, fontSize: titleSize(spec.title, theme.v.titleScale), bold: true, valign: "middle", fit: "shrink"
   });
 
-  let top = 1.95;
+  let top = 1.95 + dy;
   if (spec.tag) {
     text(slide, theme, [
       { text: str(spec.tag.id), options: { bold: true, color: theme.t.primary, fontSize: 11 } },
       { text: `   ${str(spec.tag.label)}`, options: { color: theme.t["text-muted"], fontSize: 10, charSpacing: 1 } }
-    ], { x: M, y: 1.76, w: 8, h: 0.26 });
-    top = 2.12;
+    ], { x: M, y: 1.76 + dy, w: 8, h: 0.26 });
+    top = 2.12 + dy;
   } else if (spec.subtitle) {
-    text(slide, theme, str(spec.subtitle), { x: M, y: 1.78, w: CW, h: 0.36, fontSize: 14, color: theme.t["text-muted"], fit: "shrink" });
-    slide.addShape(pptx.ShapeType.line, { x: M, y: 2.24, w: CW, h: 0, line: { color: theme.t.accent, width: 1.25 } });
-    top = 2.5;
+    text(slide, theme, str(spec.subtitle), { x: M, y: 1.78 + dy, w: CW, h: 0.36, fontSize: 14, color: theme.t["text-muted"], fit: "shrink" });
+    slide.addShape(pptx.ShapeType.line, { x: M, y: 2.24 + dy, w: CW, h: 0, line: { color: theme.v.rule, width: 1.25 } });
+    top = 2.5 + dy;
   }
 
   slide.addShape(pptx.ShapeType.line, { x: M, y: FOOT_Y, w: CW, h: 0, line: { color: theme.t.border, width: 0.75 } });
   const note = spec.note ?? spec.source;
   if (note) text(slide, theme, str(note), { x: M, y: 7.04, w: 9.2, h: 0.2, fontSize: 7.5, color: theme.t["text-muted"], fit: "shrink" });
-  slide.addShape(pptx.ShapeType.line, { x: 10.0, y: 7.14, w: 0.55, h: 0, line: { color: theme.t.accent, width: 1.5 } });
+  slide.addShape(pptx.ShapeType.line, { x: 10.0, y: 7.14, w: 0.55, h: 0, line: { color: theme.v.footerAccent, width: 1.5 } });
   text(slide, theme, "TOKI / TRAVESENS", { x: 10.65, y: 7.04, w: 1.6, h: 0.2, fontSize: 7.5, color: theme.t["text-muted"], align: "right" });
   text(slide, theme, page, { x: 12.33, y: 7.04, w: 0.5, h: 0.2, fontSize: 7.5, color: theme.t["text-muted"], align: "right" });
   return top;
@@ -61,14 +63,25 @@ function dot(pptx, slide, theme, x, y, d = 0.11) {
   slide.addShape(pptx.ShapeType.ellipse, { x, y, w: d, h: d, fill: { color: theme.t.accent }, line: { color: theme.t.accent, width: 0.5 } });
 }
 
+// 表紙のアクセント罫。expo はロゴ扇形の下2本（Pink・Aqua）と同じ配色の二重罫。
+function coverAccent(pptx, slide, theme, x, y) {
+  if (theme.v.coverAccent === "fan") {
+    slide.addShape(pptx.ShapeType.rect, { x, y: y - 0.05, w: 3.2, h: 0.09, fill: { color: theme.c.pink }, line: { color: theme.c.pink, width: 0 } });
+    slide.addShape(pptx.ShapeType.rect, { x, y: y + 0.07, w: 3.2, h: 0.09, fill: { color: theme.c.aqua }, line: { color: theme.c.aqua, width: 0 } });
+    return;
+  }
+  const color = theme.v.coverAccent === "teal" ? theme.c["deep-teal"] : theme.c.aqua;
+  slide.addShape(pptx.ShapeType.line, { x, y, w: 3.2, h: 0, line: { color, width: 3 } });
+}
+
 export function renderCover(ctx) {
   const { pptx, slide, spec, theme, meta } = ctx;
   slide.background = { color: theme.t.bg };
   const logoH = 0.9;
   slide.addImage({ path: theme.logo, x: 0.8, y: 0.8, w: logoH * theme.logoRatio, h: logoH, altText: "TRAVESENS" });
-  text(slide, theme, str(spec.title), { x: 0.8, y: 2.5, w: 11.4, h: 1.5, fontSize: str(spec.title).length > 28 ? 34 : 40, bold: true, valign: "middle", fit: "shrink" });
+  text(slide, theme, str(spec.title), { x: 0.8, y: 2.5, w: 11.4, h: 1.5, fontSize: Math.round((str(spec.title).length > 28 ? 34 : 40) * theme.v.titleScale), bold: true, valign: "middle", fit: "shrink" });
   if (spec.subtitle) text(slide, theme, str(spec.subtitle), { x: 0.8, y: 4.15, w: 10.5, h: 0.6, fontSize: 18, color: theme.t["text-muted"], fit: "shrink" });
-  slide.addShape(pptx.ShapeType.line, { x: 0.8, y: 5.2, w: 3.2, h: 0, line: { color: theme.t.accent, width: 3 } });
+  coverAccent(pptx, slide, theme, 0.8, 5.2);
   text(slide, theme, `TOKI / TRAVESENS  |  ${meta.date ?? ""} ${meta.stage ?? ""}`.trim(), { x: 0.8, y: 5.45, w: 8, h: 0.3, fontSize: 11, color: theme.t["text-muted"] });
   if (meta.author) text(slide, theme, str(meta.author), { x: 0.8, y: 5.8, w: 8, h: 0.3, fontSize: 11, color: theme.t["text-muted"] });
 }
@@ -138,7 +151,7 @@ export function renderProcess(ctx) {
   steps.forEach((s, i) => {
     const x = M + i * w;
     text(slide, theme, str(s.id ?? String(i + 1).padStart(2, "0")), { x, y: top + 0.1, w: 1, h: 0.3, fontSize: 12, bold: true, color: theme.t.primary });
-    slide.addShape(pptx.ShapeType.line, { x, y: top + 0.55, w: w - 0.18, h: 0, line: { color: i === 0 ? theme.t.primary : theme.t.accent, width: 2 }, ...(i === steps.length - 1 ? {} : {}) });
+    slide.addShape(pptx.ShapeType.line, { x, y: top + 0.55, w: w - 0.18, h: 0, line: { color: i === 0 ? theme.t.primary : theme.t.accent, width: 2 } });
     text(slide, theme, str(s.title), { x, y: top + 0.8, w: w - 0.25, h: 0.7, fontSize: 18, bold: true, fit: "shrink" });
     if (s.owner) text(slide, theme, str(s.owner), { x, y: top + 1.55, w: w - 0.25, h: 0.28, fontSize: 10, color: theme.t.primary, bold: true });
     text(slide, theme, str(s.body), { x, y: top + 1.95, w: w - 0.25, h: 2.6, fontSize: 13, color: theme.t["text-muted"], valign: "top", fit: "shrink" });
@@ -196,7 +209,7 @@ export function renderFlow(ctx) {
   const y1 = spec.legend === false ? 6.85 : 6.6;
   const cw = (x1 - x0) / cols;
   const ch = (y1 - y0) / rows;
-  const fs = spec.grid.fontSize ?? 10.5;
+  const fs = spec.grid.fontSize ?? theme.v.flowFontSize ?? 10.5;
   const shapes = SHAPES(pptx);
 
   lanes.forEach((l, i) => {
@@ -292,7 +305,49 @@ export function renderFlow(ctx) {
   }
 }
 
+export function renderMetrics(ctx) {
+  const { pptx, slide, spec, theme } = ctx;
+  const top = frame(ctx);
+  const items = spec.metrics;
+  const gap = 0.28;
+  const w = (CW - gap * (items.length - 1)) / items.length;
+  const h = 6.6 - top;
+  items.forEach((m, i) => {
+    const x = M + i * (w + gap);
+    card(pptx, slide, theme, x, top, w, h);
+    slide.addShape(pptx.ShapeType.rect, { x, y: top, w: 0.09, h: 0.62, fill: { color: theme.t.accent }, line: { color: theme.t.accent, width: 0 } });
+    text(slide, theme, str(m.label), { x: x + 0.35, y: top + 0.2, w: w - 0.6, h: 0.4, fontSize: 12, bold: true, color: theme.t.primary, valign: "middle", fit: "shrink" });
+    text(slide, theme, str(m.value), { x: x + 0.35, y: top + 0.95, w: w - 0.6, h: 1.0, fontSize: 36, bold: true, valign: "middle", fit: "shrink" });
+    slide.addShape(pptx.ShapeType.line, { x: x + 0.35, y: top + 2.15, w: w - 0.7, h: 0, line: { color: theme.t.border, width: 0.75 } });
+    text(slide, theme, str(m.note), { x: x + 0.35, y: top + 2.3, w: w - 0.6, h: h - 2.5, fontSize: 12.5, color: theme.t["text-muted"], valign: "top", fit: "shrink" });
+  });
+}
+
+export function renderComparison(ctx) {
+  const { pptx, slide, spec, theme } = ctx;
+  const top = frame(ctx);
+  const cols = spec.columns;
+  const gap = 0.28;
+  const w = (CW - gap * (cols.length - 1)) / cols.length;
+  const h = 6.6 - top;
+  cols.forEach((c, i) => {
+    const x = M + i * (w + gap);
+    card(pptx, slide, theme, x, top, w, h);
+    slide.addShape(pptx.ShapeType.rect, { x, y: top, w, h: 0.42, fill: { color: i === 0 ? theme.t.primary : theme.c.mist }, line: { color: theme.t.border, width: 0.75 } });
+    text(slide, theme, str(c.label ?? `OPTION ${i + 1}`), { x: x + 0.25, y: top, w: w - 0.5, h: 0.42, fontSize: 10.5, bold: true, charSpacing: 1, color: i === 0 ? theme.t["text-inverse"] : theme.t.primary, valign: "middle" });
+    text(slide, theme, str(c.title), { x: x + 0.25, y: top + 0.62, w: w - 0.5, h: 0.55, fontSize: 19, bold: true, valign: "middle", fit: "shrink" });
+    const rowH = Math.min(0.55, (h - 1.6) / Math.max(1, (c.points ?? []).length));
+    (c.points ?? []).forEach((p, j) => {
+      const y = top + 1.45 + j * rowH;
+      dot(pptx, slide, theme, x + 0.3, y + rowH / 2 - 0.055);
+      text(slide, theme, str(p), { x: x + 0.55, y, w: w - 0.8, h: rowH, fontSize: 12.5, valign: "middle", fit: "shrink" });
+    });
+  });
+}
+
 export const RENDERERS = {
+  metrics: renderMetrics,
+  comparison: renderComparison,
   cover: renderCover,
   overview: renderOverview,
   statement: renderStatement,

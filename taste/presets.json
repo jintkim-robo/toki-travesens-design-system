@@ -1,0 +1,23 @@
+{
+  "$meta": {
+    "name": "TOKI / TRAVESENS Presentation Taste Controls",
+    "version": "1.0.0",
+    "description": "variant を選ぶときの目安。0〜100 の軸で、資料の性格を言語化する。renderer は variant だけを読み、この値は人とエージェントの判断材料。"
+  },
+  "axes": {
+    "corporateToExpressive": { "min": 0, "max": 100, "default": 30 },
+    "sparseToDense": { "min": 0, "max": 100, "default": 45 },
+    "narrativeToOperational": { "min": 0, "max": 100, "default": 50 },
+    "internalToExternal": { "min": 0, "max": 100, "default": 40 }
+  },
+  "presets": {
+    "travesens-core": { "corporateToExpressive": 25, "sparseToDense": 45, "narrativeToOperational": 45, "internalToExternal": 45 },
+    "travesens-ops": { "corporateToExpressive": 10, "sparseToDense": 75, "narrativeToOperational": 90, "internalToExternal": 15 },
+    "travesens-expo": { "corporateToExpressive": 65, "sparseToDense": 25, "narrativeToOperational": 20, "internalToExternal": 90 }
+  },
+  "selection": [
+    "社外に出す・展示会で投影する → travesens-expo",
+    "図・手順が主役で、担当者が手元で読む → travesens-ops",
+    "それ以外（提案・社内共有・レビュー） → travesens-core"
+  ]
+}
