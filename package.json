@@ -27,7 +27,11 @@
     "slides:qa": "node generator/qa-deck.mjs generator/examples/sales-automation-flow.json",
     "slides:build:example": "node generator/render-deck.mjs generator/examples/sales-automation-flow.json generator/output/sales-automation-flow.pptx",
     "slides:gallery": "node generator/build-gallery.mjs",
-    "slides:visual": "bash grade/render-gallery.sh"
+    "slides:visual": "bash grade/render-gallery.sh",
+    "video:preview": "RVG_PREVIEW=1 bash video/run.sh",
+    "video:preview:landscape": "RVG_PREVIEW=1 RVG_FORMAT=landscape bash video/run.sh",
+    "video:build": "bash video/run.sh",
+    "video:test": "python3 -m pytest -q video/tests"
   },
   "dependencies": {
     "pptxgenjs": "4.0.1"
@@ -46,6 +50,7 @@
     "taste",
     "generator",
     "contracts",
-    "AGENTS.md"
+    "AGENTS.md",
+    "video"
   ]
 }

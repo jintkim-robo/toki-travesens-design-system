@@ -1,0 +1,19 @@
+[
+ {"scene": "title", "label": "操作ガイド", "title": "予約手配のしかた", "subtitle": "サプライヤーへの手配から確定まで", "statuses": ["yet", "wip", "fin"], "lines": [{"sub": "TRAVESENSで", "tts": "トラベセンスで"}, {"sub": "予約を手配する流れを", "tts": "予約を手配する流れを"}, {"sub": "画面で見ていきます"}]},
+ {"scene": "flow", "label": "FLOW", "title": "流れは3ステップ", "rows": [{"step": "STEP 2", "text": "手配が必要と知らせる", "status": "yet"}, {"step": "STEP 3", "text": "サプライヤーに依頼する", "status": "wip"}, {"step": "STEP 4", "text": "回答を登録して確定", "status": "fin"}], "note": "STEP 1（行程にアイテムを追加）は別マニュアル", "lines": [{"sub": "流れは3ステップです"}, {"sub": "要手配、依頼、回答登録"}]},
+ {"scene": "step", "step": "STEP 2", "title": "要手配にする", "note": "手配が必要なことをチームに知らせます", "status": "yet", "lines": [{"sub": "まずは手配が必要だと"}, {"sub": "チームに知らせます"}]},
+ {"scene": "shot", "img": "01.png", "num": "1", "tag": "STEP 2 · 行程", "title": "ステータス更新を押す", "lines": [{"sub": "手配したいアイテムを開き"}, {"sub": "ステータス更新を押します"}]},
+ {"scene": "shot", "img": "02.png", "num": "2", "tag": "STEP 2 · ステータス更新", "title": "「要手配」にして更新", "lines": [{"sub": "ステータスを要手配にして"}, {"sub": "更新を押します"}, {"sub": "回答希望日も設定できます"}]},
+ {"scene": "step", "step": "STEP 3", "title": "サプライヤーに依頼", "note": "依頼メールを送って「手配中」にします", "status": "wip", "lines": [{"sub": "次はサプライヤーへの依頼です"}]},
+ {"scene": "shot", "img": "03.png", "num": "3", "tag": "STEP 3 · 手配", "title": "手配ページでカテゴリを選ぶ", "lines": [{"sub": "手配ページを開き"}, {"sub": "カテゴリのアイコンを押します"}], "box": [0, 55, 330, 140]},
+ {"scene": "shot", "img": "04.png", "num": "4", "tag": "STEP 3 · サプライヤー依頼", "title": "チェックして「手配依頼」", "lines": [{"sub": "アイテムにチェックを入れ"}, {"sub": "サプライヤー依頼から"}, {"sub": "手配依頼を押します"}]},
+ {"scene": "shot", "img": "05.png", "num": "5", "tag": "STEP 3 · 手配依頼", "title": "必要なら添付ファイルを付ける", "lines": [{"sub": "必要に応じて"}, {"sub": "ファイルを添付します"}], "box": [0, 60, 330, 236]},
+ {"scene": "shot", "img": "06.png", "num": "6", "tag": "STEP 3 · メール内容", "title": "メール文面をコピー", "lines": [{"sub": "メール送信画面を開くを押し"}, {"sub": "文面をコピーします"}]},
+ {"scene": "shot", "img": "07.png", "num": "7", "tag": "STEP 3 · メーラー", "title": "メーラーに貼り付けて送信", "lines": [{"sub": "もう一度メール送信画面を開くで"}, {"sub": "メーラーに貼り付けて送ります"}]},
+ {"scene": "shot", "img": "08.png", "num": "8", "tag": "STEP 3 · 登録", "title": "送ったら「登録」", "lines": [{"sub": "送ったら登録を押します"}, {"sub": "ステータスが手配中になります"}]},
+ {"scene": "step", "step": "STEP 4", "title": "手配を確定する", "note": "サプライヤーの回答を登録します", "status": "fin", "lines": [{"sub": "最後に回答を登録して確定です"}]},
+ {"scene": "shot", "img": "09.png", "num": "9", "tag": "STEP 4 · サプライヤー回答", "title": "チェックして「回答登録」", "lines": [{"sub": "アイテムにチェックを入れ"}, {"sub": "サプライヤー回答から"}, {"sub": "回答登録を押します"}]},
+ {"scene": "shot", "img": "10.png", "num": "10", "tag": "STEP 4 · 回答登録", "title": "「手配済み」にして登録", "lines": [{"sub": "ステータスを手配済みにし"}, {"sub": "メニューや料金を入れて"}, {"sub": "回答を登録を押します"}]},
+ {"scene": "shot", "img": "11.png", "num": "11", "tag": "STEP 4 · 完了", "title": "ステータスが「手配済み」に", "lines": [{"sub": "ステータスが手配済みになれば"}, {"sub": "完了です"}]},
+ {"scene": "end", "label": "まとめ", "rows": [{"status": "yet", "text": "ステータス更新で「要手配」"}, {"status": "wip", "text": "依頼メールを送って「登録」"}, {"status": "fin", "text": "回答を登録して確定"}], "note": "詳しくは「次世代版TRAVESENS マニュアル」へ", "lines": [{"sub": "要手配、手配中、手配済み"}, {"sub": "この3つの流れで手配できます"}]}
+]
