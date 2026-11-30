@@ -1,0 +1,39 @@
+{
+  "format": "portrait",
+  "$comment": "Paths are relative to this file. Colours and statuses can be a token reference ({palette.pink}) or #RRGGBB.",
+  "tokens": "../tokens/toki-travesens.json",
+  "logo": "../assets/logo/travesens-logo.png",
+  "fonts": {
+    "bold": [
+      "fonts/NotoSansJP-Bold.ttf",
+      "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+      "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc",
+      "C:/Windows/Fonts/YuGothB.ttc"
+    ],
+    "regular": [
+      "fonts/NotoSansJP-Regular.ttf",
+      "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+      "/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc",
+      "C:/Windows/Fonts/YuGothR.ttc"
+    ]
+  },
+  "statuses": {
+    "yet": {
+      "label": "要手配",
+      "color": "{palette.pink}"
+    },
+    "wip": {
+      "label": "手配中",
+      "color": "#C98A12"
+    },
+    "fin": {
+      "label": "手配済み",
+      "color": "#2E9664"
+    }
+  },
+  "script": "examples/booking-arrangement.json",
+  "shots_dir": "shots",
+  "out": "out/booking-arrangement.mp4",
+  "voice": "ja-JP-NanamiNeural",
+  "rate": "+15%"
+}

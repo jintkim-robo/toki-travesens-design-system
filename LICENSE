@@ -15,3 +15,8 @@ Derived work
 The presentation generator structure is derived from the Robo Presentation OS
 (github.com/jintkim-robo/Robo-Design-System, itself built on
 Robo-Co-op/Robo-Design-System by the Robo Co-op Marketing Team).
+
+The video generator in video/ is derived from robo-video-generator
+(github.com/jintkim-robo/robo-video-generator), (c) 2026 Robo Co-op, MIT License.
+Its license notice is kept in video/LICENSE-robo-video-generator and applies to the
+portions derived from it.

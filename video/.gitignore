@@ -1,0 +1,13 @@
+build/
+out/
+*.mp4
+*.m4a
+*.wav
+*.mp3
+shots/*
+!shots/.gitkeep
+fonts/
+.venv/
+__pycache__/
+.pytest_cache/
+config.local.json
