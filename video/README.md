@@ -40,7 +40,7 @@ Noto Sans JP を使いたいときは `video/fonts/NotoSansJP-Bold.ttf` と `Not
 4. 書き出す
 
 ```bash
-RVG_PREVIEW=1 video/run.sh        # 場面ごとに1枚ずつ PNG（video/build/preview/）。数秒で配置を確認できる
+RVG_PREVIEW=1 video/run.sh        # 場面ごとに1枚ずつ PNG（video/build/preview/）。数秒で配置を確認できる（横長は video/build/preview-landscape/）
 PYTHON=video/.venv/bin/python video/run.sh   # 声つきで書き出し → video/out/*.mp4（＋字幕 .srt・サムネイル）
 RVG_SILENT=1 video/run.sh         # 読み上げサービスにつながらないとき: 無音・字幕のみ
 ```
@@ -56,7 +56,7 @@ RVG_SILENT=1 video/run.sh         # 読み上げサービスにつながらな�
 
 ```bash
 video/run.sh video/config.landscape.json      # 横長の見本設定（out/booking-arrangement-landscape.mp4）
-RVG_FORMAT=landscape video/run.sh             # 設定ファイルはそのまま、横長で書き出す
+RVG_FORMAT=landscape video/run.sh             # 設定ファイルはそのまま、横長で書き出す（out/booking-arrangement-landscape.mp4。縦長の動画は上書きしない）
 ```
 
 横長を 1920×1080 にしていないのは、マニュアルの画面キャプチャが幅650px前後で、大きくしてもぼやけるだけだからです。

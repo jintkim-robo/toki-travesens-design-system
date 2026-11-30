@@ -3,8 +3,8 @@
 # Colours come from tokens/toki-travesens.json, so the video follows the same palette as the slides and web CSS.
 #
 # Reads build/script.json + build/durs.json (from tts.py or tts_silent.py) in the current directory and writes
-# video.mp4, audio.m4a and subtitles.srt there. With RVG_PREVIEW=1 it writes one PNG per scene to preview/ instead.
-import json, math, os, re, subprocess
+# video.mp4, audio.m4a and subtitles.srt there. With RVG_PREVIEW=1 it writes one PNG per scene to preview/ (landscape: preview-landscape/) instead.
+import json, math, os, re, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -19,8 +19,11 @@ def P(p):
 
 # format: "portrait" 720x1280 (9:16, phones / LINE / Slack) or "landscape" 1280x720 (16:9, PC / slides / YouTube).
 # 1280x720 rather than 1920x1080 because manual screenshots are ~650px wide: a bigger frame only enlarges blur.
-FORMAT = os.environ.get("RVG_FORMAT") or CFG.get("format", "portrait")
-W, H = {"portrait": (720, 1280), "landscape": (1280, 720)}[FORMAT]
+FORMAT = (os.environ.get("RVG_FORMAT") or CFG.get("format", "portrait")).lower()
+SIZES = {"portrait": (720, 1280), "landscape": (1280, 720)}
+if FORMAT not in SIZES:
+    sys.exit(f'format must be "portrait" or "landscape", got "{FORMAT}"')
+W, H = SIZES[FORMAT]
 LAND = W > H
 FPS = 30
 
@@ -504,10 +507,11 @@ def frame(t, only=None):
 if os.environ.get(
     "RVG_PREVIEW"
 ):  # one still per scene, near its end: quick layout check without encoding
-    os.makedirs("preview", exist_ok=True)
+    PV = "preview" if FORMAT == "portrait" else "preview-landscape"
+    os.makedirs(PV, exist_ok=True)
     for i in range(len(S)):
         frame(starts[i] + dur[i] * 0.85, only=i).save(
-            f"preview/{i:02}-{S[i]['scene']}.png"
+            f"{PV}/{i:02}-{S[i]['scene']}.png"
         )
     print("preview:", len(S), "scenes")
     raise SystemExit

@@ -62,3 +62,4 @@ jobs:
             grade/proposed-baseline.json
             grade/rendered/
             video/build/preview/
+            video/build/preview-landscape/

@@ -17,7 +17,7 @@ TOKI / TRAVESENS の営業資料・運用図・マニュアル・Webページを
 | Web用CSS | base・utilities と 8 コンポーネント（button / badge / card / field / table / alert / logo / steps） | `dist/css/toki-travesens.css` |
 | ドキュメントサイト | トークン・コンポーネント見本・スライド見本・ストーリー契約（ライト/ダーク切替） | `dist/docs/`（`npm start` → http://localhost:4173） |
 | スライド | 構造化JSON → 編集可能なPPTX。8 レイアウト × 3 variant | `generator/render-deck.mjs` |
-| 動画 | 台本JSON＋実画面キャプチャ → 縦型ショート動画（字幕・ナレーション、マニュアルの押す場所へ自動ズーム） | `video/run.sh` → `video/out/*.mp4` |
+| 動画 | 台本JSON＋実画面キャプチャ → 縦長または横長の説明動画（字幕・ナレーション、マニュアルの押す場所へ自動ズーム） | `video/run.sh` → `video/out/*.mp4` |
 | ストーリー契約 | story-first ワークフロー、intent 7種、archetype 48種、部品、taste | `contracts/` → `AGENTS.md` |
 | 視覚回帰 | 24枚を LibreOffice で描画し、指紋でずれを検査 | `grade/`（CI で実行） |
 | CI | テスト・ビルド・コントラスト・契約同期・QA・描画・視覚回帰 | `.github/workflows/design-system.yml` |
@@ -109,7 +109,7 @@ src/css/       Web用CSS（base / utilities / components）
 contracts/     レイアウト・variant・storytelling・archetype・部品・原則（AGENTS.md の元）
 taste/         variant を選ぶ目安
 generator/     PPTXジェネレータ（renderers / QA / CLI / ギャラリー / サンプル）
-video/         動画ジェネレータ（Python。台本JSON → 縦型MP4、見本の台本・テスト）
+video/         動画ジェネレータ（Python。台本JSON → 縦長/横長MP4、見本の台本・テスト）
 grade/         視覚回帰（描画 → 指紋 → ベースライン比較）
 scripts/       ビルド・検査・ドキュメント生成・静的サーバ
 docs/preview/  README とドキュメントサイトで使う見本画像
